@@ -11,10 +11,11 @@ import CollatzAdicBase.SyracuseRenewal
 import CollatzAdicBase.ExcursionTail
 import CollatzAdicBase.LogDensityContraction
 import CollatzAdicBase.CarryCouplingObstruction
+import CollatzAdicBase.CarryBlockRigidity
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
--- project-specific axioms.  All thirteen verified modules are audited here.
+-- project-specific axioms.  All fourteen verified modules are audited here.
 
 #print axioms CollatzAdicBase.FuelLaw.iterate_shortcut_formula
 #print axioms CollatzAdicBase.FuelLaw.iterate_shortcut_odd
@@ -134,3 +135,16 @@ import CollatzAdicBase.CarryCouplingObstruction
 #print axioms CollatzAdicBase.CarryCouplingObstruction.unit_ascent_iff_mod
 #print axioms CollatzAdicBase.CarryCouplingObstruction.next_valuation_ge_two_of_odd_q
 #print axioms CollatzAdicBase.CarryCouplingObstruction.no_infinite_unit_ascent
+
+-- Carry-block rigidity module (Layer 8 extension)
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuseCarryNum_eq_syracuseT
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuseCarryNum_pos
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_block_affine
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuseCarryNum_replicate_one
+#print axioms CollatzAdicBase.CarryBlockRigidity.valSeq_of_prefix_ones
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_carry_unit_iterate_end
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_carry_unit_specialization
+#print axioms CollatzAdicBase.CarryBlockRigidity.two_pow_mul_odd_modEq
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_block_residue_unique
+#print axioms CollatzAdicBase.CarryBlockRigidity.block_residue_characterization
+#print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq

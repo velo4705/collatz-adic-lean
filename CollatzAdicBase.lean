@@ -12,4 +12,5 @@ import CollatzAdicBase.SyracuseRenewal
 import CollatzAdicBase.ExcursionTail
 import CollatzAdicBase.LogDensityContraction
 import CollatzAdicBase.CarryCouplingObstruction
+import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.Axioms

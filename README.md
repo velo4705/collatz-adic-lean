@@ -1,11 +1,11 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Thirteen verified modules are exported together
+High-Altitude Backbones" papers.  Fourteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 258 theorems/lemmas in total (255 in the thirteen
-audited modules, 3 in `Basic.lean`), with 315 declarations in the audited modules
-(255 theorems/lemmas, 58 `def`s, 2 `abbrev`s; 322 including the 7 declarations in
+every build.  The library proves 269 theorems/lemmas in total (266 in the fourteen
+audited modules, 3 in `Basic.lean`), with 327 declarations in the audited modules
+(266 theorems/lemmas, 59 `def`s, 2 `abbrev`s; 334 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
 private helper theorems are not included in these counts.
 
@@ -53,7 +53,10 @@ anywhere: the full axiom audit is recorded in
 - `CollatzAdicBase/CarryCouplingObstruction.lean` — exact 2-adic carry rigidity
   for unit ascents and the unconditional unit-ascent cutoff (Paper 13, Layer 8).
   8 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all thirteen modules,
+- `CollatzAdicBase/CarryBlockRigidity.lean` — $M$-step affine carry law, closed-form
+  residue bijection, and cycle-carry identity for general valuation blocks
+  (Paper 14, Layer 8 extension).  11 theorems/lemmas.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all fourteen modules,
   run during `lake build`.
 
 ## Results
@@ -195,6 +198,26 @@ For odd $n$, $T_{\mathrm{Syr}}(n)=(3n+1)/2^{v_2(3n+1)}$:
   Script: `analysis/carry_coupling_obstruction.py`; data:
   `artifacts/carry_coupling_obstruction.json`;
   write-up: [PAPER13_RESEARCH_SUMMARY.md](PAPER13_RESEARCH_SUMMARY.md).
+
+### General valuation-block carry rigidity (Paper 14, v1.8.0)
+
+For a composition $\mathbf a=(a_0,\dots,a_{M-1})$ of positive valuations with
+$A_j=\sum_{i<j}a_i$ and $A=A_M$:
+
+- `syracuse_block_affine`: $2^A n_M=3^M n_0+C(\mathbf a)$, where
+  $C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$ (`syracuseCarryNum`);
+- `syracuse_block_residue_unique`: the valuation prefix determines exactly one
+  odd residue mod $2^{A+1}$, namely $r(\mathbf a)\equiv3^{-M}(2^A-C(\mathbf a))$.
+  For $\mathbf a=(1,\dots,1)$ this gives $C=3^k-2^k$, $r\equiv-1$, and
+  `syracuse_carry_unit_specialization` recovers $n_k=2\cdot3^kq-1$;
+- `syracuse_cycle_carry_eq`: a periodic orbit satisfies
+  $(2^A-3^M)n_0=C(\mathbf a)$ and $2^A>3^M$.
+  The brief's bound $C/(2^A-3^M)<3^M/(2^A-3^M)$ is false (e.g.
+  $\mathbf a=(2,2,2)$); the verified substitute is
+  $C\le 2^{A+1}((3/2)^M-1)$.
+  Script: `analysis/carry_block_rigidity.py`; data:
+  `artifacts/carry_block_rigidity.json`;
+  write-up: [PAPER14_RESEARCH_SUMMARY.md](PAPER14_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 

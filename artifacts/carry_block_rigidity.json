@@ -1,0 +1,2014 @@
+{
+  "version": "1.7.0-layer8-extension",
+  "scope": "1 <= M <= A <= 12; all C(A-1,M-1) compositions",
+  "conventions": {
+    "A_j": "A_0=0, A_j=sum_{i<j} a_i",
+    "C(a)": "sum_{j=0}^{M-1} 3^{M-1-j} 2^{A_j}",
+    "residue": "r(a) = 3^{-M}(2^A - C(a)) mod 2^{A+1}",
+    "syracuse_step": "T(n) = (3n+1)/2^{v2(3n+1)}"
+  },
+  "sections": {
+    "affine_and_residue": {
+      "total_compositions": 4095,
+      "total_odd_residue_checks": 11184810,
+      "total_affine_identity_checks": 12285,
+      "all_pass": true,
+      "first_failures": [],
+      "by_A": {
+        "1": {
+          "compositions_checked": 1,
+          "odd_residues_scanned_per_comp": 2,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1
+                ],
+                "C": 1,
+                "residue": 3,
+                "modulus": 4,
+                "n_M": 5,
+                "affine_lhs": 10,
+                "affine_rhs": 10
+              }
+            }
+          }
+        },
+        "2": {
+          "compositions_checked": 2,
+          "odd_residues_scanned_per_comp": 4,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  2
+                ],
+                "C": 1,
+                "residue": 1,
+                "modulus": 8,
+                "n_M": 1,
+                "affine_lhs": 4,
+                "affine_rhs": 4
+              }
+            },
+            "2": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1
+                ],
+                "C": 5,
+                "residue": 7,
+                "modulus": 8,
+                "n_M": 17,
+                "affine_lhs": 68,
+                "affine_rhs": 68
+              }
+            }
+          }
+        },
+        "3": {
+          "compositions_checked": 4,
+          "odd_residues_scanned_per_comp": 8,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  3
+                ],
+                "C": 1,
+                "residue": 13,
+                "modulus": 16,
+                "n_M": 5,
+                "affine_lhs": 40,
+                "affine_rhs": 40
+              }
+            },
+            "2": {
+              "num_compositions": 2,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  2
+                ],
+                "C": 5,
+                "residue": 11,
+                "modulus": 16,
+                "n_M": 13,
+                "affine_lhs": 104,
+                "affine_rhs": 104
+              }
+            },
+            "3": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1
+                ],
+                "C": 19,
+                "residue": 15,
+                "modulus": 16,
+                "n_M": 53,
+                "affine_lhs": 424,
+                "affine_rhs": 424
+              }
+            }
+          }
+        },
+        "4": {
+          "compositions_checked": 8,
+          "odd_residues_scanned_per_comp": 16,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  4
+                ],
+                "C": 1,
+                "residue": 5,
+                "modulus": 32,
+                "n_M": 1,
+                "affine_lhs": 16,
+                "affine_rhs": 16
+              }
+            },
+            "2": {
+              "num_compositions": 3,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  3
+                ],
+                "C": 5,
+                "residue": 19,
+                "modulus": 32,
+                "n_M": 11,
+                "affine_lhs": 176,
+                "affine_rhs": 176
+              }
+            },
+            "3": {
+              "num_compositions": 3,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  2
+                ],
+                "C": 19,
+                "residue": 7,
+                "modulus": 32,
+                "n_M": 13,
+                "affine_lhs": 208,
+                "affine_rhs": 208
+              }
+            },
+            "4": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 65,
+                "residue": 31,
+                "modulus": 32,
+                "n_M": 161,
+                "affine_lhs": 2576,
+                "affine_rhs": 2576
+              }
+            }
+          }
+        },
+        "5": {
+          "compositions_checked": 16,
+          "odd_residues_scanned_per_comp": 32,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  5
+                ],
+                "C": 1,
+                "residue": 53,
+                "modulus": 64,
+                "n_M": 5,
+                "affine_lhs": 160,
+                "affine_rhs": 160
+              }
+            },
+            "2": {
+              "num_compositions": 4,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  4
+                ],
+                "C": 5,
+                "residue": 3,
+                "modulus": 64,
+                "n_M": 1,
+                "affine_lhs": 32,
+                "affine_rhs": 32
+              }
+            },
+            "3": {
+              "num_compositions": 6,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  3
+                ],
+                "C": 19,
+                "residue": 55,
+                "modulus": 64,
+                "n_M": 47,
+                "affine_lhs": 1504,
+                "affine_rhs": 1504
+              }
+            },
+            "4": {
+              "num_compositions": 4,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 65,
+                "residue": 47,
+                "modulus": 64,
+                "n_M": 121,
+                "affine_lhs": 3872,
+                "affine_rhs": 3872
+              }
+            },
+            "5": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 211,
+                "residue": 63,
+                "modulus": 64,
+                "n_M": 485,
+                "affine_lhs": 15520,
+                "affine_rhs": 15520
+              }
+            }
+          }
+        },
+        "6": {
+          "compositions_checked": 32,
+          "odd_residues_scanned_per_comp": 64,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  6
+                ],
+                "C": 1,
+                "residue": 21,
+                "modulus": 128,
+                "n_M": 1,
+                "affine_lhs": 64,
+                "affine_rhs": 64
+              }
+            },
+            "2": {
+              "num_compositions": 5,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  5
+                ],
+                "C": 5,
+                "residue": 35,
+                "modulus": 128,
+                "n_M": 5,
+                "affine_lhs": 320,
+                "affine_rhs": 320
+              }
+            },
+            "3": {
+              "num_compositions": 10,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  4
+                ],
+                "C": 19,
+                "residue": 87,
+                "modulus": 128,
+                "n_M": 37,
+                "affine_lhs": 2368,
+                "affine_rhs": 2368
+              }
+            },
+            "4": {
+              "num_compositions": 10,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 65,
+                "residue": 79,
+                "modulus": 128,
+                "n_M": 101,
+                "affine_lhs": 6464,
+                "affine_rhs": 6464
+              }
+            },
+            "5": {
+              "num_compositions": 5,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 211,
+                "residue": 31,
+                "modulus": 128,
+                "n_M": 121,
+                "affine_lhs": 7744,
+                "affine_rhs": 7744
+              }
+            },
+            "6": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 665,
+                "residue": 127,
+                "modulus": 128,
+                "n_M": 1457,
+                "affine_lhs": 93248,
+                "affine_rhs": 93248
+              }
+            }
+          }
+        },
+        "7": {
+          "compositions_checked": 64,
+          "odd_residues_scanned_per_comp": 128,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  7
+                ],
+                "C": 1,
+                "residue": 213,
+                "modulus": 256,
+                "n_M": 5,
+                "affine_lhs": 640,
+                "affine_rhs": 640
+              }
+            },
+            "2": {
+              "num_compositions": 6,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  6
+                ],
+                "C": 5,
+                "residue": 99,
+                "modulus": 256,
+                "n_M": 7,
+                "affine_lhs": 896,
+                "affine_rhs": 896
+              }
+            },
+            "3": {
+              "num_compositions": 15,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  5
+                ],
+                "C": 19,
+                "residue": 23,
+                "modulus": 256,
+                "n_M": 5,
+                "affine_lhs": 640,
+                "affine_rhs": 640
+              }
+            },
+            "4": {
+              "num_compositions": 20,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 65,
+                "residue": 143,
+                "modulus": 256,
+                "n_M": 91,
+                "affine_lhs": 11648,
+                "affine_rhs": 11648
+              }
+            },
+            "5": {
+              "num_compositions": 15,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 211,
+                "residue": 223,
+                "modulus": 256,
+                "n_M": 425,
+                "affine_lhs": 54400,
+                "affine_rhs": 54400
+              }
+            },
+            "6": {
+              "num_compositions": 6,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 665,
+                "residue": 191,
+                "modulus": 256,
+                "n_M": 1093,
+                "affine_lhs": 139904,
+                "affine_rhs": 139904
+              }
+            },
+            "7": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 2059,
+                "residue": 255,
+                "modulus": 256,
+                "n_M": 4373,
+                "affine_lhs": 559744,
+                "affine_rhs": 559744
+              }
+            }
+          }
+        },
+        "8": {
+          "compositions_checked": 128,
+          "odd_residues_scanned_per_comp": 256,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  8
+                ],
+                "C": 1,
+                "residue": 85,
+                "modulus": 512,
+                "n_M": 1,
+                "affine_lhs": 256,
+                "affine_rhs": 256
+              }
+            },
+            "2": {
+              "num_compositions": 7,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  7
+                ],
+                "C": 5,
+                "residue": 483,
+                "modulus": 512,
+                "n_M": 17,
+                "affine_lhs": 4352,
+                "affine_rhs": 4352
+              }
+            },
+            "3": {
+              "num_compositions": 21,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  6
+                ],
+                "C": 19,
+                "residue": 407,
+                "modulus": 512,
+                "n_M": 43,
+                "affine_lhs": 11008,
+                "affine_rhs": 11008
+              }
+            },
+            "4": {
+              "num_compositions": 35,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  5
+                ],
+                "C": 65,
+                "residue": 15,
+                "modulus": 512,
+                "n_M": 5,
+                "affine_lhs": 1280,
+                "affine_rhs": 1280
+              }
+            },
+            "5": {
+              "num_compositions": 35,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 211,
+                "residue": 95,
+                "modulus": 512,
+                "n_M": 91,
+                "affine_lhs": 23296,
+                "affine_rhs": 23296
+              }
+            },
+            "6": {
+              "num_compositions": 21,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 665,
+                "residue": 319,
+                "modulus": 512,
+                "n_M": 911,
+                "affine_lhs": 233216,
+                "affine_rhs": 233216
+              }
+            },
+            "7": {
+              "num_compositions": 7,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 2059,
+                "residue": 127,
+                "modulus": 512,
+                "n_M": 1093,
+                "affine_lhs": 279808,
+                "affine_rhs": 279808
+              }
+            },
+            "8": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 6305,
+                "residue": 511,
+                "modulus": 512,
+                "n_M": 13121,
+                "affine_lhs": 3358976,
+                "affine_rhs": 3358976
+              }
+            }
+          }
+        },
+        "9": {
+          "compositions_checked": 256,
+          "odd_residues_scanned_per_comp": 512,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  9
+                ],
+                "C": 1,
+                "residue": 853,
+                "modulus": 1024,
+                "n_M": 5,
+                "affine_lhs": 2560,
+                "affine_rhs": 2560
+              }
+            },
+            "2": {
+              "num_compositions": 8,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  8
+                ],
+                "C": 5,
+                "residue": 739,
+                "modulus": 1024,
+                "n_M": 13,
+                "affine_lhs": 6656,
+                "affine_rhs": 6656
+              }
+            },
+            "3": {
+              "num_compositions": 28,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  7
+                ],
+                "C": 19,
+                "residue": 663,
+                "modulus": 1024,
+                "n_M": 35,
+                "affine_lhs": 17920,
+                "affine_rhs": 17920
+              }
+            },
+            "4": {
+              "num_compositions": 56,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  6
+                ],
+                "C": 65,
+                "residue": 271,
+                "modulus": 1024,
+                "n_M": 43,
+                "affine_lhs": 22016,
+                "affine_rhs": 22016
+              }
+            },
+            "5": {
+              "num_compositions": 70,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  5
+                ],
+                "C": 211,
+                "residue": 351,
+                "modulus": 1024,
+                "n_M": 167,
+                "affine_lhs": 85504,
+                "affine_rhs": 85504
+              }
+            },
+            "6": {
+              "num_compositions": 56,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 665,
+                "residue": 63,
+                "modulus": 1024,
+                "n_M": 91,
+                "affine_lhs": 46592,
+                "affine_rhs": 46592
+              }
+            },
+            "7": {
+              "num_compositions": 28,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 2059,
+                "residue": 895,
+                "modulus": 1024,
+                "n_M": 3827,
+                "affine_lhs": 1959424,
+                "affine_rhs": 1959424
+              }
+            },
+            "8": {
+              "num_compositions": 8,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 6305,
+                "residue": 767,
+                "modulus": 1024,
+                "n_M": 9841,
+                "affine_lhs": 5038592,
+                "affine_rhs": 5038592
+              }
+            },
+            "9": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 19171,
+                "residue": 1023,
+                "modulus": 1024,
+                "n_M": 39365,
+                "affine_lhs": 20154880,
+                "affine_rhs": 20154880
+              }
+            }
+          }
+        },
+        "10": {
+          "compositions_checked": 512,
+          "odd_residues_scanned_per_comp": 1024,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  10
+                ],
+                "C": 1,
+                "residue": 341,
+                "modulus": 2048,
+                "n_M": 1,
+                "affine_lhs": 1024,
+                "affine_rhs": 1024
+              }
+            },
+            "2": {
+              "num_compositions": 9,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  9
+                ],
+                "C": 5,
+                "residue": 1251,
+                "modulus": 2048,
+                "n_M": 11,
+                "affine_lhs": 11264,
+                "affine_rhs": 11264
+              }
+            },
+            "3": {
+              "num_compositions": 36,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  8
+                ],
+                "C": 19,
+                "residue": 1175,
+                "modulus": 2048,
+                "n_M": 31,
+                "affine_lhs": 31744,
+                "affine_rhs": 31744
+              }
+            },
+            "4": {
+              "num_compositions": 84,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  7
+                ],
+                "C": 65,
+                "residue": 1807,
+                "modulus": 2048,
+                "n_M": 143,
+                "affine_lhs": 146432,
+                "affine_rhs": 146432
+              }
+            },
+            "5": {
+              "num_compositions": 126,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  6
+                ],
+                "C": 211,
+                "residue": 863,
+                "modulus": 2048,
+                "n_M": 205,
+                "affine_lhs": 209920,
+                "affine_rhs": 209920
+              }
+            },
+            "6": {
+              "num_compositions": 126,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  5
+                ],
+                "C": 665,
+                "residue": 1599,
+                "modulus": 2048,
+                "n_M": 1139,
+                "affine_lhs": 1166336,
+                "affine_rhs": 1166336
+              }
+            },
+            "7": {
+              "num_compositions": 84,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 2059,
+                "residue": 1407,
+                "modulus": 2048,
+                "n_M": 3007,
+                "affine_lhs": 3079168,
+                "affine_rhs": 3079168
+              }
+            },
+            "8": {
+              "num_compositions": 36,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 6305,
+                "residue": 1279,
+                "modulus": 2048,
+                "n_M": 8201,
+                "affine_lhs": 8397824,
+                "affine_rhs": 8397824
+              }
+            },
+            "9": {
+              "num_compositions": 9,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 19171,
+                "residue": 511,
+                "modulus": 2048,
+                "n_M": 9841,
+                "affine_lhs": 10077184,
+                "affine_rhs": 10077184
+              }
+            },
+            "10": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 58025,
+                "residue": 2047,
+                "modulus": 2048,
+                "n_M": 118097,
+                "affine_lhs": 120931328,
+                "affine_rhs": 120931328
+              }
+            }
+          }
+        },
+        "11": {
+          "compositions_checked": 1024,
+          "odd_residues_scanned_per_comp": 2048,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  11
+                ],
+                "C": 1,
+                "residue": 3413,
+                "modulus": 4096,
+                "n_M": 5,
+                "affine_lhs": 10240,
+                "affine_rhs": 10240
+              }
+            },
+            "2": {
+              "num_compositions": 10,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  10
+                ],
+                "C": 5,
+                "residue": 227,
+                "modulus": 4096,
+                "n_M": 1,
+                "affine_lhs": 2048,
+                "affine_rhs": 2048
+              }
+            },
+            "3": {
+              "num_compositions": 45,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  9
+                ],
+                "C": 19,
+                "residue": 2199,
+                "modulus": 4096,
+                "n_M": 29,
+                "affine_lhs": 59392,
+                "affine_rhs": 59392
+              }
+            },
+            "4": {
+              "num_compositions": 120,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  8
+                ],
+                "C": 65,
+                "residue": 783,
+                "modulus": 4096,
+                "n_M": 31,
+                "affine_lhs": 63488,
+                "affine_rhs": 63488
+              }
+            },
+            "5": {
+              "num_compositions": 210,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  7
+                ],
+                "C": 211,
+                "residue": 3935,
+                "modulus": 4096,
+                "n_M": 467,
+                "affine_lhs": 956416,
+                "affine_rhs": 956416
+              }
+            },
+            "6": {
+              "num_compositions": 252,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  6
+                ],
+                "C": 665,
+                "residue": 575,
+                "modulus": 4096,
+                "n_M": 205,
+                "affine_lhs": 419840,
+                "affine_rhs": 419840
+              }
+            },
+            "7": {
+              "num_compositions": 210,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  5
+                ],
+                "C": 2059,
+                "residue": 2431,
+                "modulus": 4096,
+                "n_M": 2597,
+                "affine_lhs": 5318656,
+                "affine_rhs": 5318656
+              }
+            },
+            "8": {
+              "num_compositions": 120,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 6305,
+                "residue": 2303,
+                "modulus": 4096,
+                "n_M": 7381,
+                "affine_lhs": 15116288,
+                "affine_rhs": 15116288
+              }
+            },
+            "9": {
+              "num_compositions": 45,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 19171,
+                "residue": 3583,
+                "modulus": 4096,
+                "n_M": 34445,
+                "affine_lhs": 70543360,
+                "affine_rhs": 70543360
+              }
+            },
+            "10": {
+              "num_compositions": 10,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 58025,
+                "residue": 3071,
+                "modulus": 4096,
+                "n_M": 88573,
+                "affine_lhs": 181397504,
+                "affine_rhs": 181397504
+              }
+            },
+            "11": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 175099,
+                "residue": 4095,
+                "modulus": 4096,
+                "n_M": 354293,
+                "affine_lhs": 725592064,
+                "affine_rhs": 725592064
+              }
+            }
+          }
+        },
+        "12": {
+          "compositions_checked": 2048,
+          "odd_residues_scanned_per_comp": 4096,
+          "by_M": {
+            "1": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  12
+                ],
+                "C": 1,
+                "residue": 1365,
+                "modulus": 8192,
+                "n_M": 1,
+                "affine_lhs": 4096,
+                "affine_rhs": 4096
+              }
+            },
+            "2": {
+              "num_compositions": 11,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  11
+                ],
+                "C": 5,
+                "residue": 2275,
+                "modulus": 8192,
+                "n_M": 5,
+                "affine_lhs": 20480,
+                "affine_rhs": 20480
+              }
+            },
+            "3": {
+              "num_compositions": 55,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  10
+                ],
+                "C": 19,
+                "residue": 151,
+                "modulus": 8192,
+                "n_M": 1,
+                "affine_lhs": 4096,
+                "affine_rhs": 4096
+              }
+            },
+            "4": {
+              "num_compositions": 165,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  9
+                ],
+                "C": 65,
+                "residue": 6927,
+                "modulus": 8192,
+                "n_M": 137,
+                "affine_lhs": 561152,
+                "affine_rhs": 561152
+              }
+            },
+            "5": {
+              "num_compositions": 330,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  8
+                ],
+                "C": 211,
+                "residue": 5983,
+                "modulus": 8192,
+                "n_M": 355,
+                "affine_lhs": 1454080,
+                "affine_rhs": 1454080
+              }
+            },
+            "6": {
+              "num_compositions": 462,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  7
+                ],
+                "C": 665,
+                "residue": 2623,
+                "modulus": 8192,
+                "n_M": 467,
+                "affine_lhs": 1912832,
+                "affine_rhs": 1912832
+              }
+            },
+            "7": {
+              "num_compositions": 462,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  6
+                ],
+                "C": 2059,
+                "residue": 383,
+                "modulus": 8192,
+                "n_M": 205,
+                "affine_lhs": 839680,
+                "affine_rhs": 839680
+              }
+            },
+            "8": {
+              "num_compositions": 330,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  5
+                ],
+                "C": 6305,
+                "residue": 4351,
+                "modulus": 8192,
+                "n_M": 6971,
+                "affine_lhs": 28553216,
+                "affine_rhs": 28553216
+              }
+            },
+            "9": {
+              "num_compositions": 165,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                "C": 19171,
+                "residue": 1535,
+                "modulus": 8192,
+                "n_M": 7381,
+                "affine_lhs": 30232576,
+                "affine_rhs": 30232576
+              }
+            },
+            "10": {
+              "num_compositions": 55,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                "C": 58025,
+                "residue": 5119,
+                "modulus": 8192,
+                "n_M": 73811,
+                "affine_lhs": 302329856,
+                "affine_rhs": 302329856
+              }
+            },
+            "11": {
+              "num_compositions": 11,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "C": 175099,
+                "residue": 2047,
+                "modulus": 8192,
+                "n_M": 88573,
+                "affine_lhs": 362795008,
+                "affine_rhs": 362795008
+              }
+            },
+            "12": {
+              "num_compositions": 1,
+              "all_affine_identities_hold": true,
+              "all_residues_unique": true,
+              "example": {
+                "a": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "C": 527345,
+                "residue": 8191,
+                "modulus": 8192,
+                "n_M": 1062881,
+                "affine_lhs": 4353560576,
+                "affine_rhs": 4353560576
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit_specialization": {
+      "by_k": {
+        "1": {
+          "C": 1,
+          "expected_C": 1,
+          "residue": 3,
+          "modulus": 4,
+          "minus_one": 3,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "2": {
+          "C": 5,
+          "expected_C": 5,
+          "residue": 7,
+          "modulus": 8,
+          "minus_one": 7,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "3": {
+          "C": 19,
+          "expected_C": 19,
+          "residue": 15,
+          "modulus": 16,
+          "minus_one": 15,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "4": {
+          "C": 65,
+          "expected_C": 65,
+          "residue": 31,
+          "modulus": 32,
+          "minus_one": 31,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "5": {
+          "C": 211,
+          "expected_C": 211,
+          "residue": 63,
+          "modulus": 64,
+          "minus_one": 63,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "6": {
+          "C": 665,
+          "expected_C": 665,
+          "residue": 127,
+          "modulus": 128,
+          "minus_one": 127,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "7": {
+          "C": 2059,
+          "expected_C": 2059,
+          "residue": 255,
+          "modulus": 256,
+          "minus_one": 255,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "8": {
+          "C": 6305,
+          "expected_C": 6305,
+          "residue": 511,
+          "modulus": 512,
+          "minus_one": 511,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "9": {
+          "C": 19171,
+          "expected_C": 19171,
+          "residue": 1023,
+          "modulus": 1024,
+          "minus_one": 1023,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "10": {
+          "C": 58025,
+          "expected_C": 58025,
+          "residue": 2047,
+          "modulus": 2048,
+          "minus_one": 2047,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "11": {
+          "C": 175099,
+          "expected_C": 175099,
+          "residue": 4095,
+          "modulus": 4096,
+          "minus_one": 4095,
+          "iterate_formula_holds": true,
+          "pass": true
+        },
+        "12": {
+          "C": 527345,
+          "expected_C": 527345,
+          "residue": 8191,
+          "modulus": 8192,
+          "minus_one": 8191,
+          "iterate_formula_holds": true,
+          "pass": true
+        }
+      },
+      "all_pass": true
+    },
+    "cycle_carry": {
+      "compositions_with_2A_gt_3M": 2843,
+      "integral_numerators_found": 6,
+      "verified_periodic_realizations": 6,
+      "brief_strict_bound_C_lt_3M_holds_for_all": false,
+      "brief_bound_violations_sampled": [
+        {
+          "a": [
+            3,
+            1
+          ],
+          "A": 4,
+          "M": 2,
+          "C": 11,
+          "N": 7,
+          "numerator_bound": "11/7",
+          "brief_rhs": "9/7",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "A": 5,
+          "M": 2,
+          "C": 11,
+          "N": 23,
+          "numerator_bound": "11/23",
+          "brief_rhs": "9/23",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            4,
+            1
+          ],
+          "A": 5,
+          "M": 2,
+          "C": 19,
+          "N": 23,
+          "numerator_bound": "19/23",
+          "brief_rhs": "9/23",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            1,
+            3,
+            1
+          ],
+          "A": 5,
+          "M": 3,
+          "C": 31,
+          "N": 5,
+          "numerator_bound": "31/5",
+          "brief_rhs": "27/5",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            2,
+            1,
+            2
+          ],
+          "A": 5,
+          "M": 3,
+          "C": 29,
+          "N": 5,
+          "numerator_bound": "29/5",
+          "brief_rhs": "27/5",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            2,
+            2,
+            1
+          ],
+          "A": 5,
+          "M": 3,
+          "C": 37,
+          "N": 5,
+          "numerator_bound": "37/5",
+          "brief_rhs": "27/5",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            3,
+            1,
+            1
+          ],
+          "A": 5,
+          "M": 3,
+          "C": 49,
+          "N": 5,
+          "numerator_bound": "49/5",
+          "brief_rhs": "27/5",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "A": 6,
+          "M": 2,
+          "C": 11,
+          "N": 55,
+          "numerator_bound": "1/5",
+          "brief_rhs": "9/55",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "A": 6,
+          "M": 2,
+          "C": 19,
+          "N": 55,
+          "numerator_bound": "19/55",
+          "brief_rhs": "9/55",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            5,
+            1
+          ],
+          "A": 6,
+          "M": 2,
+          "C": 35,
+          "N": 55,
+          "numerator_bound": "7/11",
+          "brief_rhs": "9/55",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            1,
+            3,
+            2
+          ],
+          "A": 6,
+          "M": 3,
+          "C": 31,
+          "N": 37,
+          "numerator_bound": "31/37",
+          "brief_rhs": "27/37",
+          "n0_if_integral": null
+        },
+        {
+          "a": [
+            1,
+            4,
+            1
+          ],
+          "A": 6,
+          "M": 3,
+          "C": 47,
+          "N": 37,
+          "numerator_bound": "47/37",
+          "brief_rhs": "27/37",
+          "n0_if_integral": null
+        }
+      ],
+      "brief_bound_note": "The brief's bound n0 <= C/N < (3/2)^M/(2^{A-M}-(3/2)^M) = 3^M/N is equivalent to C < 3^M, which fails already for the trivial cycle with a=(2,2,2) (A=6,M=3,C=37>27,n0=1).  The correct general estimate is C <= 2^{A+1}((3/2)^M-1).",
+      "corrected_bound_all_pass": true,
+      "integral_examples": [
+        {
+          "a": [
+            2
+          ],
+          "A": 2,
+          "M": 1,
+          "N": 1,
+          "C": 1,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "A": 4,
+          "M": 2,
+          "N": 7,
+          "C": 7,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        },
+        {
+          "a": [
+            2,
+            2,
+            2
+          ],
+          "A": 6,
+          "M": 3,
+          "N": 37,
+          "C": 37,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        },
+        {
+          "a": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "A": 8,
+          "M": 4,
+          "N": 175,
+          "C": 175,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        },
+        {
+          "a": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "A": 10,
+          "M": 5,
+          "N": 781,
+          "C": 781,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        },
+        {
+          "a": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "A": 12,
+          "M": 6,
+          "N": 3367,
+          "C": 3367,
+          "n0": 1,
+          "periodic": true,
+          "prefix_ok": true,
+          "n0_le_C_over_N": true,
+          "corrected_bound_holds": true
+        }
+      ]
+    }
+  },
+  "all_checks_pass": true
+}
