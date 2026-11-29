@@ -1,11 +1,11 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Fifteen verified modules are exported together
+High-Altitude Backbones" papers.  Sixteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 284 theorems/lemmas in total (281 in the fifteen
-audited modules, 3 in `Basic.lean`), with 342 declarations in the audited modules
-(281 theorems/lemmas, 59 `def`s, 2 `abbrev`s; 349 including the 7 declarations in
+every build.  The library proves 305 theorems/lemmas in total (302 in the sixteen
+audited modules, 3 in `Basic.lean`), with 373 declarations in the audited modules
+(302 theorems/lemmas, 69 `def`s, 2 `abbrev`s; 380 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
 private helper theorems are not included in these counts.
 
@@ -60,7 +60,11 @@ anywhere: the full axiom audit is recorded in
   $3^M-2^M\le C\le 3^{M-1}+2^{A-M+1}(3^{M-1}-2^{M-1})$, strict swap/unit-shift
   monotonicity, and the Syracuse cycle window (Paper 15, Layer 8 extension).
   15 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all fifteen modules,
+- `CollatzAdicBase/DiophantineCycleGap.lean` — Diophantine gap reciprocity, the
+  cleared exponent-ratio window, and kernel-verified exclusion of every
+  non-trivial accelerated Syracuse cycle with $1\le M\le 12$ (Paper 16, Layer 10).
+  21 theorems/lemmas.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all sixteen modules,
   run during `lake build`.
 
 ## Results
@@ -241,6 +245,24 @@ $C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$:
   Script: `analysis/carry_cycle_obstruction.py`; data:
   `artifacts/carry_cycle_obstruction.json`;
   write-up: [PAPER15_RESEARCH_SUMMARY.md](PAPER15_RESEARCH_SUMMARY.md).
+
+### Diophantine cycle gaps and small-$M$ exclusion (Paper 16, v1.9.0, Layer 10)
+
+- `cycle_gap_upper_of_min`: on a cycle $0<N=2^A-3^M$ and
+  $N\,n_0\le C_{\max}(M,A)$; `gap_le_cmax_div_nmin` gives $N\le C_{\max}/n_0$
+  and `cycle_gap_dvd_carry` records the divisibility filter $N\mid C(\mathbf a)$.
+- `cycle_exponent_ratio_window`: $3^M<2^A$ and the cleared inequality
+  $2^A n\le 3^{M-1}(3n+1)+2^{A-M+1}(3^{M-1}-2^{M-1})$.
+- `cycle_gap_power_bound`: any cycle with minimum $\ge3$ satisfies
+  $2^A3^M\le10^M$, which forces $A\le20$ when $1\le M\le 12$.
+- `no_nontrivial_cycle_small_M`: kernel-verified (`by decide`, not
+  `native_decide`) exclusion of all non-trivial cycles with $1\le M\le 12$.
+  The Python sweep over $1\le M\le 25$, $M\le A\le 40$ tested 202,185 odd
+  candidates and found no non-trivial cycle; exact minimum gaps at
+  $M\in\{1,2,5,12,17\}$ are $1,7,13,517135,5077565$.
+  Script: `analysis/diophantine_cycle_gap.py`; data:
+  `artifacts/diophantine_cycle_gap.json`;
+  write-up: [PAPER16_RESEARCH_SUMMARY.md](PAPER16_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 

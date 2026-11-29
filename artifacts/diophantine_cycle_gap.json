@@ -1,0 +1,753 @@
+{
+  "version": "1.9.0-diophantine-cycle-gap",
+  "scope": {
+    "finite_search": "1 <= M <= 25, M <= A <= 40",
+    "N_min": 2,
+    "convergent_M": [
+      1,
+      2,
+      5,
+      12,
+      17
+    ]
+  },
+  "conventions": {
+    "N(M,A)": "2^A - 3^M (the Diophantine gap)",
+    "C_max(M,A)": "3^(M-1) + 2^(A-M+1)(3^(M-1) - 2^(M-1))",
+    "cycle_equation": "N * n_0 = C(a), n_0 >= 2 for a non-trivial cycle",
+    "reciprocity": "0 < N <= C_max / N_min (cleared: N * N_min <= C_max)"
+  },
+  "sections": {
+    "gap_to_minimum_reciprocity": {
+      "formula": "0 < 2^A - 3^M <= C_max(M,A)/n_min",
+      "cleared_form": "N * n_min <= C_max(M,A); with n_min >= N_min = 2: 2N <= C_max",
+      "pairs_with_positive_gap": 497,
+      "excluded_by_nonpositive_gap": 203,
+      "pairs_passing_window": 423,
+      "pairs_excluded_by_window": 8,
+      "window_exclusion_sample": [
+        {
+          "M": 1,
+          "A": 3,
+          "N": 5,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 4,
+          "N": 13,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 5,
+          "N": 29,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 6,
+          "N": 61,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 7,
+          "N": 125,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 8,
+          "N": 253,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 9,
+          "N": 509,
+          "C_max": 1
+        },
+        {
+          "M": 1,
+          "A": 10,
+          "N": 1021,
+          "C_max": 1
+        }
+      ],
+      "pairs_excluded_for_nontrivial_by_reciprocity": 110,
+      "trivial_exception": {
+        "M": 1,
+        "A": 2,
+        "N": 1,
+        "C_max": 1,
+        "note": "the trivial cycle has n_min = 1, so 2N <= C_max fails there"
+      },
+      "sample": [
+        {
+          "M": 1,
+          "A": 2,
+          "N": 1,
+          "C_max": 1,
+          "N_over_N_min_bound": "1/2",
+          "window_holds": true,
+          "nontrivial_reciprocity_holds": false
+        },
+        {
+          "M": 1,
+          "A": 3,
+          "N": 5,
+          "C_max": 1,
+          "N_over_N_min_bound": "5/2",
+          "window_holds": false,
+          "nontrivial_reciprocity_holds": false
+        },
+        {
+          "M": 1,
+          "A": 4,
+          "N": 13,
+          "C_max": 1,
+          "N_over_N_min_bound": "13/2",
+          "window_holds": false,
+          "nontrivial_reciprocity_holds": false
+        },
+        {
+          "M": 1,
+          "A": 5,
+          "N": 29,
+          "C_max": 1,
+          "N_over_N_min_bound": "29/2",
+          "window_holds": false,
+          "nontrivial_reciprocity_holds": false
+        },
+        {
+          "M": 1,
+          "A": 6,
+          "N": 61,
+          "C_max": 1,
+          "N_over_N_min_bound": "61/2",
+          "window_holds": false,
+          "nontrivial_reciprocity_holds": false
+        },
+        {
+          "M": 1,
+          "A": 7,
+          "N": 125,
+          "C_max": 1,
+          "N_over_N_min_bound": "125/2",
+          "window_holds": false,
+          "nontrivial_reciprocity_holds": false
+        }
+      ]
+    },
+    "rational_approximation_threshold": {
+      "log2_3": 1.584962500721156,
+      "continued_fraction": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        5,
+        2,
+        23,
+        2,
+        2
+      ],
+      "convergents_with_gap": [
+        {
+          "A": 1,
+          "M": 1,
+          "convergent": "1",
+          "error_A_over_M_minus_log2_3": -0.5849625007211561,
+          "gap_2A_minus_3M": -1,
+          "is_convergent": true
+        },
+        {
+          "A": 2,
+          "M": 1,
+          "convergent": "2",
+          "error_A_over_M_minus_log2_3": 0.4150374992788439,
+          "gap_2A_minus_3M": 1,
+          "is_convergent": true
+        },
+        {
+          "A": 3,
+          "M": 2,
+          "convergent": "3/2",
+          "error_A_over_M_minus_log2_3": -0.08496250072115608,
+          "gap_2A_minus_3M": -1,
+          "is_convergent": true
+        },
+        {
+          "A": 8,
+          "M": 5,
+          "convergent": "8/5",
+          "error_A_over_M_minus_log2_3": 0.015037499278844013,
+          "gap_2A_minus_3M": 13,
+          "is_convergent": true
+        },
+        {
+          "A": 19,
+          "M": 12,
+          "convergent": "19/12",
+          "error_A_over_M_minus_log2_3": -0.0016291673878228163,
+          "gap_2A_minus_3M": -7153,
+          "is_convergent": true
+        },
+        {
+          "A": 65,
+          "M": 41,
+          "convergent": "65/41",
+          "error_A_over_M_minus_log2_3": 0.00040335293738058553,
+          "gap_2A_minus_3M": 420491770248316829,
+          "is_convergent": true
+        },
+        {
+          "A": 84,
+          "M": 53,
+          "convergent": "84/53",
+          "error_A_over_M_minus_log2_3": -5.684034379749292e-05,
+          "gap_2A_minus_3M": -40432553845953101497907,
+          "is_convergent": true
+        }
+      ],
+      "semiconvergents_with_gap": [
+        {
+          "A": 11,
+          "M": 7,
+          "semiconvergent": "11/7",
+          "error": -0.013533929292584679,
+          "gap_2A_minus_3M": -139
+        },
+        {
+          "A": 27,
+          "M": 17,
+          "semiconvergent": "27/17",
+          "error": 0.0032727933964908917,
+          "gap_2A_minus_3M": 5077565
+        }
+      ],
+      "epsilon_formula": "epsilon(n_min) = C_max(M,A) / (n_min * 3^M * (ln 2)^2), so 0 < A - M log_2 3 <= epsilon(n_min); as n_min grows the window shrinks and (M,A) must be a convergent or semiconvergent",
+      "pairs_checked": 423,
+      "pairs_within_zone": 423,
+      "pairs_at_convergent_or_semiconvergent": 3,
+      "zone_violations": [],
+      "nontrivial_zone_failures": [
+        {
+          "M": 1,
+          "A": 2,
+          "delta": 0.4150374992788439,
+          "eps": 0.34689483016760136
+        }
+      ],
+      "sample": [
+        {
+          "M": 1,
+          "A": 2,
+          "delta_log2": 0.4150374992788439,
+          "epsilon_for_n_min_1": 0.6937896603352027,
+          "epsilon_for_n_min_2": 0.34689483016760136,
+          "within_zone": true,
+          "within_nontrivial_zone": false,
+          "is_convergent_or_semiconvergent": true
+        },
+        {
+          "M": 2,
+          "A": 4,
+          "delta_log2": 0.8300749985576878,
+          "epsilon_for_n_min_1": 2.5438954212290765,
+          "epsilon_for_n_min_2": 1.2719477106145383,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 5,
+          "delta_log2": 0.24511249783653177,
+          "epsilon_for_n_min_1": 3.777299261824992,
+          "epsilon_for_n_min_2": 1.888649630912496,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 6,
+          "delta_log2": 1.2451124978365318,
+          "epsilon_for_n_min_1": 6.860808863314782,
+          "epsilon_for_n_min_2": 3.430404431657391,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 7,
+          "delta_log2": 2.2451124978365318,
+          "epsilon_for_n_min_1": 13.02782806629436,
+          "epsilon_for_n_min_2": 6.51391403314718,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 8,
+          "delta_log2": 3.2451124978365318,
+          "epsilon_for_n_min_1": 25.361866472253517,
+          "epsilon_for_n_min_2": 12.680933236126759,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 9,
+          "delta_log2": 4.245112497836532,
+          "epsilon_for_n_min_1": 50.029943284171836,
+          "epsilon_for_n_min_2": 25.014971642085918,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        },
+        {
+          "M": 3,
+          "A": 10,
+          "delta_log2": 5.245112497836532,
+          "epsilon_for_n_min_1": 99.36609690800847,
+          "epsilon_for_n_min_2": 49.683048454004236,
+          "within_zone": true,
+          "within_nontrivial_zone": true,
+          "is_convergent_or_semiconvergent": false
+        }
+      ]
+    },
+    "finite_range_exclusion": {
+      "method": "Every cycle element satisfies N*n <= C_max, hence n <= floor(C_max/N). All odd n in [2, floor(C_max/N)] are simulated for M accelerated steps; an M-step return with valuation sum A is searched for. This is exhaustive and uses no unproved hypothesis.",
+      "M_range": [
+        1,
+        25
+      ],
+      "A_range": [
+        1,
+        40
+      ],
+      "pairs_total": 700,
+      "excluded_by_nonpositive_gap": 203,
+      "excluded_by_window_floor": 110,
+      "odd_candidates_simulated": 202185,
+      "largest_candidate_bound": {
+        "bound": 73381,
+        "M": 25,
+        "A": 40
+      },
+      "nontrivial_cycles_found": [],
+      "trivial_cycle_hits": [
+        {
+          "M": 3,
+          "A": 6,
+          "N": 37,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2
+          ],
+          "C": 37,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 4,
+          "A": 8,
+          "N": 175,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 175,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 5,
+          "A": 10,
+          "N": 781,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 781,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 6,
+          "A": 12,
+          "N": 3367,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 3367,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 7,
+          "A": 14,
+          "N": 14197,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 14197,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 8,
+          "A": 16,
+          "N": 58975,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 58975,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 9,
+          "A": 18,
+          "N": 242461,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 242461,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 10,
+          "A": 20,
+          "N": 989527,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 989527,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 11,
+          "A": 22,
+          "N": 4017157,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 4017157,
+          "divisibility_ok": true,
+          "quotient": 1
+        },
+        {
+          "M": 12,
+          "A": 24,
+          "N": 16245775,
+          "n0": 1,
+          "valuation_list": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "C": 16245775,
+          "divisibility_ok": true,
+          "quotient": 1
+        }
+      ],
+      "trivial_cycle_hit_count": 18,
+      "all_nontrivial_cycles_excluded": true,
+      "by_M": {
+        "1": {
+          "pairs": 40,
+          "excluded_sign": 1,
+          "excluded_window": 39,
+          "odd_candidates": 0,
+          "nontrivial_cycles": []
+        },
+        "2": {
+          "pairs": 39,
+          "excluded_sign": 2,
+          "excluded_window": 37,
+          "odd_candidates": 0,
+          "nontrivial_cycles": []
+        },
+        "3": {
+          "pairs": 38,
+          "excluded_sign": 2,
+          "excluded_window": 34,
+          "odd_candidates": 6,
+          "nontrivial_cycles": []
+        },
+        "4": {
+          "pairs": 37,
+          "excluded_sign": 3,
+          "excluded_window": 0,
+          "odd_candidates": 38,
+          "nontrivial_cycles": []
+        },
+        "5": {
+          "pairs": 36,
+          "excluded_sign": 3,
+          "excluded_window": 0,
+          "odd_candidates": 110,
+          "nontrivial_cycles": []
+        },
+        "6": {
+          "pairs": 35,
+          "excluded_sign": 4,
+          "excluded_window": 0,
+          "odd_candidates": 106,
+          "nontrivial_cycles": []
+        },
+        "7": {
+          "pairs": 34,
+          "excluded_sign": 5,
+          "excluded_window": 0,
+          "odd_candidates": 155,
+          "nontrivial_cycles": []
+        },
+        "8": {
+          "pairs": 33,
+          "excluded_sign": 5,
+          "excluded_window": 0,
+          "odd_candidates": 266,
+          "nontrivial_cycles": []
+        },
+        "9": {
+          "pairs": 32,
+          "excluded_sign": 6,
+          "excluded_window": 0,
+          "odd_candidates": 343,
+          "nontrivial_cycles": []
+        },
+        "10": {
+          "pairs": 31,
+          "excluded_sign": 6,
+          "excluded_window": 0,
+          "odd_candidates": 670,
+          "nontrivial_cycles": []
+        },
+        "11": {
+          "pairs": 30,
+          "excluded_sign": 7,
+          "excluded_window": 0,
+          "odd_candidates": 732,
+          "nontrivial_cycles": []
+        },
+        "12": {
+          "pairs": 29,
+          "excluded_sign": 8,
+          "excluded_window": 0,
+          "odd_candidates": 971,
+          "nontrivial_cycles": []
+        },
+        "13": {
+          "pairs": 28,
+          "excluded_sign": 8,
+          "excluded_window": 0,
+          "odd_candidates": 1557,
+          "nontrivial_cycles": []
+        },
+        "14": {
+          "pairs": 27,
+          "excluded_sign": 9,
+          "excluded_window": 0,
+          "odd_candidates": 1941,
+          "nontrivial_cycles": []
+        },
+        "15": {
+          "pairs": 26,
+          "excluded_sign": 9,
+          "excluded_window": 0,
+          "odd_candidates": 3513,
+          "nontrivial_cycles": []
+        },
+        "16": {
+          "pairs": 25,
+          "excluded_sign": 10,
+          "excluded_window": 0,
+          "odd_candidates": 3852,
+          "nontrivial_cycles": []
+        },
+        "17": {
+          "pairs": 24,
+          "excluded_sign": 10,
+          "excluded_window": 0,
+          "odd_candidates": 13429,
+          "nontrivial_cycles": []
+        },
+        "18": {
+          "pairs": 23,
+          "excluded_sign": 11,
+          "excluded_window": 0,
+          "odd_candidates": 7661,
+          "nontrivial_cycles": []
+        },
+        "19": {
+          "pairs": 22,
+          "excluded_sign": 12,
+          "excluded_window": 0,
+          "odd_candidates": 8749,
+          "nontrivial_cycles": []
+        },
+        "20": {
+          "pairs": 21,
+          "excluded_sign": 12,
+          "excluded_window": 0,
+          "odd_candidates": 16029,
+          "nontrivial_cycles": []
+        },
+        "21": {
+          "pairs": 20,
+          "excluded_sign": 13,
+          "excluded_window": 0,
+          "odd_candidates": 15500,
+          "nontrivial_cycles": []
+        },
+        "22": {
+          "pairs": 19,
+          "excluded_sign": 13,
+          "excluded_window": 0,
+          "odd_candidates": 44610,
+          "nontrivial_cycles": []
+        },
+        "23": {
+          "pairs": 18,
+          "excluded_sign": 14,
+          "excluded_window": 0,
+          "odd_candidates": 26167,
+          "nontrivial_cycles": []
+        },
+        "24": {
+          "pairs": 17,
+          "excluded_sign": 15,
+          "excluded_window": 0,
+          "odd_candidates": 19089,
+          "nontrivial_cycles": []
+        },
+        "25": {
+          "pairs": 16,
+          "excluded_sign": 15,
+          "excluded_window": 0,
+          "odd_candidates": 36691,
+          "nontrivial_cycles": []
+        }
+      }
+    },
+    "minimum_gaps_at_convergents": {
+      "note": "min_{2^A > 3^M, A <= 40} (2^A - 3^M) at the convergent denominators M in {1,2,5,12,17}",
+      "by_M": {
+        "1": {
+          "argmin_A": 2,
+          "min_gap_2A_minus_3M": 1,
+          "is_convergent": true,
+          "is_semiconvergent": false
+        },
+        "2": {
+          "argmin_A": 4,
+          "min_gap_2A_minus_3M": 7,
+          "is_convergent": false,
+          "is_semiconvergent": false
+        },
+        "5": {
+          "argmin_A": 8,
+          "min_gap_2A_minus_3M": 13,
+          "is_convergent": true,
+          "is_semiconvergent": false
+        },
+        "12": {
+          "argmin_A": 20,
+          "min_gap_2A_minus_3M": 517135,
+          "is_convergent": false,
+          "is_semiconvergent": false
+        },
+        "17": {
+          "argmin_A": 27,
+          "min_gap_2A_minus_3M": 5077565,
+          "is_convergent": false,
+          "is_semiconvergent": true
+        }
+      }
+    }
+  },
+  "all_checks_pass": true
+}

@@ -14,4 +14,5 @@ import CollatzAdicBase.LogDensityContraction
 import CollatzAdicBase.CarryCouplingObstruction
 import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.CarryCycleObstruction
+import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.Axioms

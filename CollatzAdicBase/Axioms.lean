@@ -13,6 +13,7 @@ import CollatzAdicBase.LogDensityContraction
 import CollatzAdicBase.CarryCouplingObstruction
 import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.CarryCycleObstruction
+import CollatzAdicBase.DiophantineCycleGap
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -166,3 +167,20 @@ import CollatzAdicBase.CarryCycleObstruction
 #print axioms CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_shift_unit_strict_mono
 #print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_backloaded_closed
 #print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_frontloaded_closed
+
+-- Diophantine cycle gap module (Endgame Wall B)
+#print axioms CollatzAdicBase.DiophantineCycleGap.cycle_gap_upper_of_min
+#print axioms CollatzAdicBase.DiophantineCycleGap.gap_le_cmax_div_nmin
+#print axioms CollatzAdicBase.DiophantineCycleGap.cycle_gap_dvd_carry
+#print axioms CollatzAdicBase.DiophantineCycleGap.cycle_exponent_ratio_window
+#print axioms CollatzAdicBase.DiophantineCycleGap.stepProd_eq
+#print axioms CollatzAdicBase.DiophantineCycleGap.orbitProd_rotate
+#print axioms CollatzAdicBase.DiophantineCycleGap.stepProd_min_bound
+#print axioms CollatzAdicBase.DiophantineCycleGap.cycle_gap_power_bound
+#print axioms CollatzAdicBase.DiophantineCycleGap.v2decompFuel_spec
+#print axioms CollatzAdicBase.DiophantineCycleGap.v2decomp_spec
+#print axioms CollatzAdicBase.DiophantineCycleGap.v2fast_eq_v2
+#print axioms CollatzAdicBase.DiophantineCycleGap.syracuseStepFast_eq
+#print axioms CollatzAdicBase.DiophantineCycleGap.stepVals_eq_of_valSeq
+#print axioms CollatzAdicBase.DiophantineCycleGap.noNontrivialCycleSmallM_true
+#print axioms CollatzAdicBase.DiophantineCycleGap.no_nontrivial_cycle_small_M
