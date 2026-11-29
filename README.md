@@ -1,12 +1,13 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Eleven verified modules are exported together
+High-Altitude Backbones" papers.  Thirteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 239 theorems/lemmas in total (236 in the eleven
-audited modules, 3 in `Basic.lean`), with 293 declarations in the audited modules
-(236 theorems/lemmas, 55 `def`s, 2 `abbrev`s; 300 including the 7 declarations in
-`Basic.lean`), zero `sorry` and zero project-specific axioms.
+every build.  The library proves 258 theorems/lemmas in total (255 in the thirteen
+audited modules, 3 in `Basic.lean`), with 315 declarations in the audited modules
+(255 theorems/lemmas, 58 `def`s, 2 `abbrev`s; 322 including the 7 declarations in
+`Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
+private helper theorems are not included in these counts.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
 ($n_0 = 3$: the value 1 is reached at step 7, not step 6). A revised version of
@@ -47,7 +48,12 @@ anywhere: the full axiom audit is recorded in
 - `CollatzAdicBase/ExcursionTail.lean` — prefix ratio bound, finite-modulus
   excursion set and the uniform-in-horizon $26\,B^{-1/2}$ power-law tail
   (Paper 11).  28 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all eleven modules,
+- `CollatzAdicBase/LogDensityContraction.lean` — bounded-excursion contraction
+  and dyadic logarithmic density decay (Paper 12, Layer 7).  11 theorems/lemmas.
+- `CollatzAdicBase/CarryCouplingObstruction.lean` — exact 2-adic carry rigidity
+  for unit ascents and the unconditional unit-ascent cutoff (Paper 13, Layer 8).
+  8 theorems/lemmas.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all thirteen modules,
   run during `lake build`.
 
 ## Results
@@ -166,6 +172,29 @@ For odd $n$, $T_{\mathrm{Syr}}(n)=(3n+1)/2^{v_2(3n+1)}$:
   modulus $K$, i.e. $\mathbb P(\max_j 3^j/2^{A_j}\ge B)\le 26\,B^{-1/2}$.
   Script: `analysis/excursion_tail.py`; data: `artifacts/excursion_tail.json`;
   write-up: [PAPER11_RESEARCH_SUMMARY.md](PAPER11_RESEARCH_SUMMARY.md).
+
+### Dyadic log-density contraction (Paper 12, v1.6.0)
+
+- `goodTrajectoryF`: odd classes mod $2^K$ avoiding both terminal
+  non-contraction and intermediate upward excursion, of density at least
+  $1-(24/25)^{5t}-26/\sqrt B$.
+- `bounded_and_contracts_of_vals` / `goodTrajectory_contracts_to_alpha`:
+  bounded peak $n_j/n_0\le B+1$ and terminal contraction $n_M<n_0$ with
+  explicit factor $1-2^{-(K-1)}$.  The module was restored verbatim from tag
+  `v1.6.0` for this release.
+
+### 2-adic carry rigidity (Paper 13, v1.7.0)
+
+- `syracuse_unit_step_iterate`: for $n_0=2^{k+1}q-1$,
+  $n_j=3^j2^{k+1-j}q-1$ for $j\le k$, hence $n_k=2\cdot3^kq-1$.
+- `unit_ascent_iff_mod`: $a_i=1$ for all $i<k$ iff $2^{k+1}\mid n_0+1$,
+  i.e. $n_0\equiv-1\pmod{2^{k+1}}$.  The formulation $n\equiv2^k-1\pmod{2^{k+1}}$
+  in the brief is off by one factor of two.
+- `no_infinite_unit_ascent`: for odd positive $n_0$ some $k\le\log_2(n_0+1)$
+  has $a_k\ge2$; no infinite pure-ascent trajectory exists unconditionally.
+  Script: `analysis/carry_coupling_obstruction.py`; data:
+  `artifacts/carry_coupling_obstruction.json`;
+  write-up: [PAPER13_RESEARCH_SUMMARY.md](PAPER13_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 
