@@ -1,15 +1,16 @@
-CollatzAdicBase — complete #print axioms audit (fourteen verified modules)
+CollatzAdicBase — complete #print axioms audit (fifteen verified modules)
 Verified: LAKE_JOBS=1 lake -K jobs=1 build completed with zero errors, zero warnings,
-zero sorryAx, and zero custom axioms (18284 jobs).
+zero sorryAx, and zero custom axioms (18286 jobs).
 Audited modules: RationalDescent, AlternatingGlide, FuelLaw, LatentSaturation, Refueling,
                  CycleExclusion, StoppingTimeDensity, GlideMarkovChain,
                  SyracuseLogDrift, SyracuseRenewal, ExcursionTail,
-                 LogDensityContraction, CarryCouplingObstruction, CarryBlockRigidity.
+                 LogDensityContraction, CarryCouplingObstruction, CarryBlockRigidity,
+                 CarryCycleObstruction.
 Every theorem depends only on Lean core axioms: propext, Classical.choice, Quot.sound.
 No placeholder proofs and zero project-specific axioms.
-Theorem count: 269 proven theorems/lemmas in total (266 across the fourteen audited
-modules and 3 in Basic.lean).  Declaration count: 327 across the fourteen audited
-modules (266 theorems/lemmas, 59 defs, 2 abbrevs); 334 including Basic.lean
+Theorem count: 284 proven theorems/lemmas in total (281 across the fifteen audited
+modules and 3 in Basic.lean).  Declaration count: 342 across the fifteen audited
+modules (281 theorems/lemmas, 59 defs, 2 abbrevs); 349 including Basic.lean
 (7 declarations).  Seven private helper theorems are additional and not counted above.
 Every axiom printout emitted by the build is reproduced below.
 
@@ -157,6 +158,35 @@ Every axiom printout emitted by the build is reproduced below.
  Classical.choice,
  Quot.sound]
 'CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CollatzAdicBase/CarryCycleObstruction.lean ===
+'CollatzAdicBase.CarryCycleObstruction.pos_head' depends on axioms: [propext]
+'CollatzAdicBase.CarryCycleObstruction.pos_tail' depends on axioms: [propext]
+'CollatzAdicBase.CarryCycleObstruction.length_le_sum_of_pos' depends on axioms: [propext, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.two_le_two_pow_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_min_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_min_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_max_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_max_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuse_cycle_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.swap_head_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_swap_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.shift_head_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_shift_unit_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_backloaded_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_frontloaded_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 
 === CollatzAdicBase/Axioms.lean ===
 'CollatzAdicBase.FuelLaw.iterate_shortcut_formula' depends on axioms: [propext, Quot.sound]
@@ -311,3 +341,30 @@ Every axiom printout emitted by the build is reproduced below.
  Classical.choice,
  Quot.sound]
 'CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.pos_head' depends on axioms: [propext]
+'CollatzAdicBase.CarryCycleObstruction.pos_tail' depends on axioms: [propext]
+'CollatzAdicBase.CarryCycleObstruction.length_le_sum_of_pos' depends on axioms: [propext, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.two_le_two_pow_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_min_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_min_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_max_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_max_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuse_cycle_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.swap_head_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_swap_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.shift_head_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_shift_unit_strict_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_backloaded_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.CarryCycleObstruction.carryNum_frontloaded_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

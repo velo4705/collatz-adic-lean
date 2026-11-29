@@ -12,6 +12,7 @@ import CollatzAdicBase.ExcursionTail
 import CollatzAdicBase.LogDensityContraction
 import CollatzAdicBase.CarryCouplingObstruction
 import CollatzAdicBase.CarryBlockRigidity
+import CollatzAdicBase.CarryCycleObstruction
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -148,3 +149,20 @@ import CollatzAdicBase.CarryBlockRigidity
 #print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_block_residue_unique
 #print axioms CollatzAdicBase.CarryBlockRigidity.block_residue_characterization
 #print axioms CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq
+
+-- Carry-cycle obstruction module (Paper 15, Layer 8 extremal extension)
+#print axioms CollatzAdicBase.CarryCycleObstruction.pos_head
+#print axioms CollatzAdicBase.CarryCycleObstruction.pos_tail
+#print axioms CollatzAdicBase.CarryCycleObstruction.length_le_sum_of_pos
+#print axioms CollatzAdicBase.CarryCycleObstruction.two_le_two_pow_of_pos
+#print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_min_padded
+#print axioms CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_min_bound
+#print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_max_padded
+#print axioms CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_max_bound
+#print axioms CollatzAdicBase.CarryCycleObstruction.syracuse_cycle_window
+#print axioms CollatzAdicBase.CarryCycleObstruction.swap_head_strict
+#print axioms CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_swap_strict_mono
+#print axioms CollatzAdicBase.CarryCycleObstruction.shift_head_strict
+#print axioms CollatzAdicBase.CarryCycleObstruction.syracuseCarryNum_shift_unit_strict_mono
+#print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_backloaded_closed
+#print axioms CollatzAdicBase.CarryCycleObstruction.carryNum_frontloaded_closed

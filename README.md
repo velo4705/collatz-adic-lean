@@ -1,11 +1,11 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Fourteen verified modules are exported together
+High-Altitude Backbones" papers.  Fifteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 269 theorems/lemmas in total (266 in the fourteen
-audited modules, 3 in `Basic.lean`), with 327 declarations in the audited modules
-(266 theorems/lemmas, 59 `def`s, 2 `abbrev`s; 334 including the 7 declarations in
+every build.  The library proves 284 theorems/lemmas in total (281 in the fifteen
+audited modules, 3 in `Basic.lean`), with 342 declarations in the audited modules
+(281 theorems/lemmas, 59 `def`s, 2 `abbrev`s; 349 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
 private helper theorems are not included in these counts.
 
@@ -56,7 +56,11 @@ anywhere: the full axiom audit is recorded in
 - `CollatzAdicBase/CarryBlockRigidity.lean` — $M$-step affine carry law, closed-form
   residue bijection, and cycle-carry identity for general valuation blocks
   (Paper 14, Layer 8 extension).  11 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all fourteen modules,
+- `CollatzAdicBase/CarryCycleObstruction.lean` — extremal carry numerators
+  $3^M-2^M\le C\le 3^{M-1}+2^{A-M+1}(3^{M-1}-2^{M-1})$, strict swap/unit-shift
+  monotonicity, and the Syracuse cycle window (Paper 15, Layer 8 extension).
+  15 theorems/lemmas.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all fifteen modules,
   run during `lake build`.
 
 ## Results
@@ -218,6 +222,25 @@ $A_j=\sum_{i<j}a_i$ and $A=A_M$:
   Script: `analysis/carry_block_rigidity.py`; data:
   `artifacts/carry_block_rigidity.json`;
   write-up: [PAPER14_RESEARCH_SUMMARY.md](PAPER14_RESEARCH_SUMMARY.md).
+
+### Extremal carry numerators and cycle obstructions (Paper 15, v1.8.0)
+
+For a composition $\mathbf a$ of $A$ into $M$ positive parts with
+$C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$:
+
+- `syracuseCarryNum_min_bound` / `syracuseCarryNum_max_bound`:
+  $3^M-2^M\le C(\mathbf a)\le 3^{M-1}+2^{A-M+1}(3^{M-1}-2^{M-1})$, attained
+  at the back-loaded $(1,\dots,1,A-M+1)$ and front-loaded
+  $(A-M+1,1,\dots,1)$ profiles; `carryNum_backloaded_closed` and
+  `carryNum_frontloaded_closed` certify the closed forms.
+- `syracuseCarryNum_swap_strict_mono` and
+  `syracuseCarryNum_shift_unit_strict_mono`: moving valuation mass earlier
+  strictly increases $C$; `syracuse_cycle_window` gives
+  $3^M-2^M\le(2^A-3^M)n_0\le C_{\max}(M,A)$ and hence
+  $2^A-3^M\le C_{\max}(M,A)$ for any cycle.
+  Script: `analysis/carry_cycle_obstruction.py`; data:
+  `artifacts/carry_cycle_obstruction.json`;
+  write-up: [PAPER15_RESEARCH_SUMMARY.md](PAPER15_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 
