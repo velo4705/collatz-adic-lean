@@ -1,13 +1,15 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Sixteen verified modules are exported together
+High-Altitude Backbones" papers.  Seventeen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 305 theorems/lemmas in total (302 in the sixteen
-audited modules, 3 in `Basic.lean`), with 373 declarations in the audited modules
-(302 theorems/lemmas, 69 `def`s, 2 `abbrev`s; 380 including the 7 declarations in
+every build.  The library proves 333 theorems/lemmas in total (330 in the seventeen
+audited modules, 3 in `Basic.lean`), with 406 declarations in the audited modules
+(330 theorems/lemmas, 74 `def`s, 2 `abbrev`s; 413 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
-private helper theorems are not included in these counts.
+private helper theorems are not included in these counts.  The build emits 323
+`#print axioms` reports, all of which reduce to `propext`, `Classical.choice` and
+`Quot.sound`.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
 ($n_0 = 3$: the value 1 is reached at step 7, not step 6). A revised version of
@@ -64,7 +66,11 @@ anywhere: the full axiom audit is recorded in
   cleared exponent-ratio window, and kernel-verified exclusion of every
   non-trivial accelerated Syracuse cycle with $1\le M\le 12$ (Paper 16, Layer 10).
   21 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all sixteen modules,
+- `CollatzAdicBase/ConvergentCycleExclusion.lean` — exact cyclic-shift carry
+  identity and averaged carry dominance, exponent pinning and kernel-verified
+  exclusion of every non-trivial accelerated Syracuse cycle with $1\le M\le 20$
+  (Paper 17, v1.10.0, Layer 10 extension).  28 theorems/lemmas.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all seventeen modules,
   run during `lake build`.
 
 ## Results
@@ -263,6 +269,30 @@ $C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$:
   Script: `analysis/diophantine_cycle_gap.py`; data:
   `artifacts/diophantine_cycle_gap.json`;
   write-up: [PAPER16_RESEARCH_SUMMARY.md](PAPER16_RESEARCH_SUMMARY.md).
+
+### Cyclic-shift carry identity and $M\le20$ exclusion (Paper 17, v1.10.0, Layer 10 extension)
+
+- `cycle_sum_shifts_carry` — for a closed orbit,
+  $(2^A-3^M)\sum_{r<M}n_r=\sum_{r<M}C(\sigma^r\mathbf a)$; this follows from
+  `valSeq_rotate` (a closed orbit's `ValSeq` survives every cyclic rotation)
+  and the carry-cycle equation at each rotated orbit point.
+  `cycle_min_le_average_carry` gives $M(2^A-3^M)n_{\min}\le\sum_{r<M}C(\sigma^r\mathbf a)$.
+- The brief's window rearrangement has coefficient $2-(3/2)^{M-1}$, which is
+  non-positive for $M\ge3$; it therefore cannot give $A\le2M-1$.  This is
+  proved (`two_pow_le_three_pow_pred`, `window_coefficient_nonpos`) and recorded
+  in the Python artifact rather than papered over.
+- `cycle_A_upper_bound_M20` and `cycle_A_uniquely_determined`: for
+  $1\le M\le20$, $3^M<2^A<2\cdot3^M$, pinning $A=\lfloor M\log_2 3\rfloor+1$.
+  For arbitrary $M$ only the conditional uniqueness form
+  (`cycle_A_unique_of_window`) is claimed.
+- `no_nontrivial_cycle_up_to_M20`: kernel-verified (`by decide`) exclusion of
+  all non-trivial cycles with $1\le M\le20$, using the product bound
+  $2^A3^M\le10^M$, the minimum bound $n_{\min}\le200$ and the pruning probe
+  `minCycleProbe`.  The Python sweep over $1\le M\le25$, $M\le A\le40$ tested
+  201,798 odd candidates and found no non-trivial cycle.
+  Script: `analysis/convergent_cycle_exclusion.py`; data:
+  `artifacts/convergent_cycle_exclusion.json`;
+  write-up: [PAPER17_RESEARCH_SUMMARY.md](PAPER17_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 

@@ -1,16 +1,18 @@
-CollatzAdicBase — complete #print axioms audit (sixteen verified modules)
+CollatzAdicBase — complete #print axioms audit (seventeen verified modules)
 Verified: LAKE_JOBS=1 lake -K jobs=1 build completed with zero errors, zero warnings,
-zero sorryAx, and zero custom axioms (18288 jobs).
+zero sorryAx, and zero custom axioms (18290 jobs).  The build emits 323 axiom
+reports: 280 per-module reports reproduced in this file and 43 from the aggregate
+Axioms.lean pass; all 17 audited modules are represented.
 Audited modules: RationalDescent, AlternatingGlide, FuelLaw, LatentSaturation, Refueling,
                  CycleExclusion, StoppingTimeDensity, GlideMarkovChain,
                  SyracuseLogDrift, SyracuseRenewal, ExcursionTail,
                  LogDensityContraction, CarryCouplingObstruction, CarryBlockRigidity,
-                 CarryCycleObstruction, DiophantineCycleGap.
+                 CarryCycleObstruction, DiophantineCycleGap, ConvergentCycleExclusion.
 Every theorem depends only on Lean core axioms: propext, Classical.choice, Quot.sound.
 No placeholder proofs and zero project-specific axioms.
-Theorem count: 305 proven theorems/lemmas in total (302 across the sixteen audited
-modules and 3 in Basic.lean).  Declaration count: 373 across the sixteen audited
-modules (302 theorems/lemmas, 69 defs, 2 abbrevs); 380 including Basic.lean
+Theorem count: 333 proven theorems/lemmas in total (330 across the seventeen audited
+modules and 3 in Basic.lean).  Declaration count: 406 across the seventeen audited
+modules (330 theorems/lemmas, 74 defs, 2 abbrevs); 413 including Basic.lean
 (7 declarations).  Seven private helper theorems are additional and not counted above.
 Every axiom printout emitted by the build is reproduced below.
 
@@ -393,5 +395,67 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.DiophantineCycleGap.orbit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.DiophantineCycleGap.orbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.DiophantineCycleGap.no_nontrivial_cycle_small_M' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== CollatzAdicBase/ConvergentCycleExclusion.lean ===
+'CollatzAdicBase.ConvergentCycleExclusion.syracuseStep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.syracuseOrbit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.orbit_periodic_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.valSeq_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.valSeq_rotate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.valSeq_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_carry_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_sum_shifts_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_min_le_average_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.two_pow_le_three_pow_pred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.window_coefficient_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_start_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_orbit_ge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_nontrivial_product_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.exponent_le_34_of_product_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.product_bound_forces_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.uniqueExpM20_spec' depends on axioms: [propext]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_min_le_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.minCycleProbeAux_true_of_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.minCycleProbe_true_of_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.orbit_from_min_stays_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.noUpperGapM20_true' depends on axioms: [propext]
+'CollatzAdicBase.ConvergentCycleExclusion.noMinCycleM20_true' depends on axioms: [propext]
+'CollatzAdicBase.ConvergentCycleExclusion.exponent_unique_of_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_A_unique_of_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_A_upper_bound_M20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.cycle_A_uniquely_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAdicBase.ConvergentCycleExclusion.no_nontrivial_cycle_up_to_M20' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

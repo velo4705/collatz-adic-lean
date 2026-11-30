@@ -14,6 +14,7 @@ import CollatzAdicBase.CarryCouplingObstruction
 import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.CarryCycleObstruction
 import CollatzAdicBase.DiophantineCycleGap
+import CollatzAdicBase.ConvergentCycleExclusion
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -184,3 +185,33 @@ import CollatzAdicBase.DiophantineCycleGap
 #print axioms CollatzAdicBase.DiophantineCycleGap.stepVals_eq_of_valSeq
 #print axioms CollatzAdicBase.DiophantineCycleGap.noNontrivialCycleSmallM_true
 #print axioms CollatzAdicBase.DiophantineCycleGap.no_nontrivial_cycle_small_M
+
+-- Convergent cycle exclusion module (Paper 17)
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.syracuseStep_pos
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.syracuseOrbit_pos
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.orbit_periodic_at
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.valSeq_append
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.valSeq_rotate_one
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.valSeq_rotate
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_carry_shift
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_sum_shifts_carry
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_min_le_average_carry
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.two_pow_le_three_pow_pred
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.window_coefficient_nonpos
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_start_odd
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_orbit_ge_three
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_nontrivial_product_bound
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.exponent_le_34_of_product_bound
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.product_bound_forces_small
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.uniqueExpM20_spec
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_min_le_200
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.minCycleProbeAux_true_of_cycle
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.minCycleProbe_true_of_cycle
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.orbit_from_min_stays_above
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.noUpperGapM20_true
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.noMinCycleM20_true
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.exponent_unique_of_window
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_unique_of_window
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_upper_bound_M20
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_uniquely_determined
+#print axioms CollatzAdicBase.ConvergentCycleExclusion.no_nontrivial_cycle_up_to_M20

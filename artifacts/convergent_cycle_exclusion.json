@@ -1,0 +1,621 @@
+{
+  "title": "Convergent dominance and cyclic-shift carry verification",
+  "version": "1.0.0",
+  "phase1": {
+    "window_analysis": {
+      "rows": [
+        {
+          "M": 1,
+          "coef_numerator": 1,
+          "coefficient": "1/1",
+          "positive": true
+        },
+        {
+          "M": 2,
+          "coef_numerator": 1,
+          "coefficient": "1/2",
+          "positive": true
+        },
+        {
+          "M": 3,
+          "coef_numerator": -1,
+          "coefficient": "-1/4",
+          "positive": false
+        },
+        {
+          "M": 4,
+          "coef_numerator": -11,
+          "coefficient": "-11/8",
+          "positive": false
+        },
+        {
+          "M": 5,
+          "coef_numerator": -49,
+          "coefficient": "-49/16",
+          "positive": false
+        },
+        {
+          "M": 6,
+          "coef_numerator": -179,
+          "coefficient": "-179/32",
+          "positive": false
+        },
+        {
+          "M": 7,
+          "coef_numerator": -601,
+          "coefficient": "-601/64",
+          "positive": false
+        },
+        {
+          "M": 8,
+          "coef_numerator": -1931,
+          "coefficient": "-1931/128",
+          "positive": false
+        },
+        {
+          "M": 9,
+          "coef_numerator": -6049,
+          "coefficient": "-6049/256",
+          "positive": false
+        },
+        {
+          "M": 10,
+          "coef_numerator": -18659,
+          "coefficient": "-18659/512",
+          "positive": false
+        },
+        {
+          "M": 11,
+          "coef_numerator": -57001,
+          "coefficient": "-57001/1024",
+          "positive": false
+        },
+        {
+          "M": 12,
+          "coef_numerator": -173051,
+          "coefficient": "-173051/2048",
+          "positive": false
+        },
+        {
+          "M": 13,
+          "coef_numerator": -523249,
+          "coefficient": "-523249/4096",
+          "positive": false
+        },
+        {
+          "M": 14,
+          "coef_numerator": -1577939,
+          "coefficient": "-1577939/8192",
+          "positive": false
+        },
+        {
+          "M": 15,
+          "coef_numerator": -4750201,
+          "coefficient": "-4750201/16384",
+          "positive": false
+        },
+        {
+          "M": 16,
+          "coef_numerator": -14283371,
+          "coefficient": "-14283371/32768",
+          "positive": false
+        },
+        {
+          "M": 17,
+          "coef_numerator": -42915649,
+          "coefficient": "-42915649/65536",
+          "positive": false
+        },
+        {
+          "M": 18,
+          "coef_numerator": -128878019,
+          "coefficient": "-128878019/131072",
+          "positive": false
+        },
+        {
+          "M": 19,
+          "coef_numerator": -386896201,
+          "coefficient": "-386896201/262144",
+          "positive": false
+        },
+        {
+          "M": 20,
+          "coef_numerator": -1161212891,
+          "coefficient": "-1161212891/524288",
+          "positive": false
+        },
+        {
+          "M": 21,
+          "coef_numerator": -3484687249,
+          "coefficient": "-3484687249/1048576",
+          "positive": false
+        },
+        {
+          "M": 22,
+          "coef_numerator": -10456158899,
+          "coefficient": "-10456158899/2097152",
+          "positive": false
+        },
+        {
+          "M": 23,
+          "coef_numerator": -31372671001,
+          "coefficient": "-31372671001/4194304",
+          "positive": false
+        },
+        {
+          "M": 24,
+          "coef_numerator": -94126401611,
+          "coefficient": "-94126401611/8388608",
+          "positive": false
+        },
+        {
+          "M": 25,
+          "coef_numerator": -282395982049,
+          "coefficient": "-282395982049/16777216",
+          "positive": false
+        }
+      ],
+      "coefficient_nonpositive_from_M": 3,
+      "window_passing_A_ge_2M_examples": [
+        {
+          "M": 3,
+          "A": 6,
+          "A_ge_2M": true,
+          "N": 37,
+          "cMax": 89
+        },
+        {
+          "M": 4,
+          "A": 8,
+          "A_ge_2M": true,
+          "N": 175,
+          "cMax": 635
+        },
+        {
+          "M": 5,
+          "A": 10,
+          "A_ge_2M": true,
+          "N": 781,
+          "cMax": 4241
+        },
+        {
+          "M": 6,
+          "A": 12,
+          "A_ge_2M": true,
+          "N": 3367,
+          "cMax": 27251
+        },
+        {
+          "M": 7,
+          "A": 14,
+          "A_ge_2M": true,
+          "N": 14197,
+          "cMax": 170969
+        },
+        {
+          "M": 8,
+          "A": 16,
+          "A_ge_2M": true,
+          "N": 58975,
+          "cMax": 1056395
+        },
+        {
+          "M": 9,
+          "A": 18,
+          "A_ge_2M": true,
+          "N": 242461,
+          "cMax": 6462881
+        },
+        {
+          "M": 10,
+          "A": 20,
+          "A_ge_2M": true,
+          "N": 989527,
+          "cMax": 39281891
+        },
+        {
+          "M": 11,
+          "A": 22,
+          "A_ge_2M": true,
+          "N": 4017157,
+          "cMax": 237729449
+        },
+        {
+          "M": 12,
+          "A": 24,
+          "A_ge_2M": true,
+          "N": 16245775,
+          "cMax": 1434588155
+        },
+        {
+          "M": 13,
+          "A": 26,
+          "A_ge_2M": true,
+          "N": 65514541,
+          "cMax": 8640551921
+        },
+        {
+          "M": 14,
+          "A": 28,
+          "A_ge_2M": true,
+          "N": 263652487,
+          "cMax": 51975934931
+        },
+        {
+          "M": 15,
+          "A": 30,
+          "A_ge_2M": true,
+          "N": 1059392917,
+          "cMax": 312387697529
+        },
+        {
+          "M": 16,
+          "A": 32,
+          "A_ge_2M": true,
+          "N": 4251920575,
+          "cMax": 1876459319915
+        },
+        {
+          "M": 17,
+          "A": 34,
+          "A_ge_2M": true,
+          "N": 17050729021,
+          "cMax": 11267302807361
+        },
+        {
+          "M": 18,
+          "A": 36,
+          "A_ge_2M": true,
+          "N": 68332056247,
+          "cMax": 67638047442371
+        },
+        {
+          "M": 19,
+          "A": 38,
+          "A_ge_2M": true,
+          "N": 273715645477,
+          "cMax": 405965336187209
+        },
+        {
+          "M": 20,
+          "A": 40,
+          "A_ge_2M": true,
+          "N": 1096024843375,
+          "cMax": 2436340610675675
+        }
+      ],
+      "conclusion": "For M>=3 the rearranged coefficient 2-(3/2)^(M-1) is <=0, so (2^A-3^M)*1 <= cMax(M,A) imposes NO upper bound on A; the claimed unconditional A<=2M-1 does not follow from syracuse_cycle_window."
+    },
+    "cyclic_shift_checks_found_cycles": [],
+    "cyclic_shift_checks_admissible_vectors": [
+      {
+        "M": 1,
+        "A": 2,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 2,
+        "A": 4,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 3,
+        "A": 6,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 4,
+        "A": 8,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 5,
+        "A": 10,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 6,
+        "A": 12,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 7,
+        "A": 14,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 8,
+        "A": 16,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 9,
+        "A": 18,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      },
+      {
+        "M": 10,
+        "A": 20,
+        "n": 1,
+        "shift_identity": true,
+        "all_shifts_equal": true
+      }
+    ]
+  },
+  "phase1_scan": {
+    "pairs_with_positive_gap": 497,
+    "odd_candidates_simulated": 201798,
+    "largest_bound": {
+      "U": 73381,
+      "pair": [
+        25,
+        40
+      ]
+    },
+    "nontrivial_cycles": [],
+    "trivial_cycle_hits": 20,
+    "upper_gap_nontrivial_cycles": []
+  },
+  "exponent_uniqueness": [
+    {
+      "M": 1,
+      "admissible_A": [
+        2
+      ],
+      "unique": true,
+      "predicted": 2,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 2,
+      "admissible_A": [
+        4
+      ],
+      "unique": true,
+      "predicted": 4,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 3,
+      "admissible_A": [
+        5
+      ],
+      "unique": true,
+      "predicted": 5,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 4,
+      "admissible_A": [
+        7
+      ],
+      "unique": true,
+      "predicted": 7,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 5,
+      "admissible_A": [
+        8
+      ],
+      "unique": true,
+      "predicted": 8,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 6,
+      "admissible_A": [
+        10
+      ],
+      "unique": true,
+      "predicted": 10,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 7,
+      "admissible_A": [
+        12
+      ],
+      "unique": true,
+      "predicted": 12,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 8,
+      "admissible_A": [
+        13
+      ],
+      "unique": true,
+      "predicted": 13,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 9,
+      "admissible_A": [
+        15
+      ],
+      "unique": true,
+      "predicted": 15,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 10,
+      "admissible_A": [
+        16
+      ],
+      "unique": true,
+      "predicted": 16,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 11,
+      "admissible_A": [
+        18
+      ],
+      "unique": true,
+      "predicted": 18,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 12,
+      "admissible_A": [
+        20
+      ],
+      "unique": true,
+      "predicted": 20,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 13,
+      "admissible_A": [
+        21
+      ],
+      "unique": true,
+      "predicted": 21,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 14,
+      "admissible_A": [
+        23
+      ],
+      "unique": true,
+      "predicted": 23,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 15,
+      "admissible_A": [
+        24
+      ],
+      "unique": true,
+      "predicted": 24,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 16,
+      "admissible_A": [
+        26
+      ],
+      "unique": true,
+      "predicted": 26,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 17,
+      "admissible_A": [
+        27
+      ],
+      "unique": true,
+      "predicted": 27,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 18,
+      "admissible_A": [
+        29
+      ],
+      "unique": true,
+      "predicted": 29,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 19,
+      "admissible_A": [
+        31
+      ],
+      "unique": true,
+      "predicted": 31,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 20,
+      "admissible_A": [
+        32
+      ],
+      "unique": true,
+      "predicted": 32,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 21,
+      "admissible_A": [
+        34
+      ],
+      "unique": true,
+      "predicted": 34,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 22,
+      "admissible_A": [
+        35
+      ],
+      "unique": true,
+      "predicted": 35,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 23,
+      "admissible_A": [
+        37
+      ],
+      "unique": true,
+      "predicted": 37,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 24,
+      "admissible_A": [
+        39
+      ],
+      "unique": true,
+      "predicted": 39,
+      "matches_floor_log2_3_plus_one": true
+    },
+    {
+      "M": 25,
+      "admissible_A": [
+        40
+      ],
+      "unique": true,
+      "predicted": 40,
+      "matches_floor_log2_3_plus_one": true
+    }
+  ],
+  "all_checks_pass": true,
+  "checks": {
+    "window_coefficient_positive_for_M_le_2": true,
+    "window_coefficient_nonpositive_for_M_ge_3": true,
+    "window_has_A_ge_2M_examples": true,
+    "shift_identities_on_found_cycles": true,
+    "shift_identities_on_admissible_vectors": true,
+    "no_nontrivial_cycle_in_box": true,
+    "no_upper_gap_cycle_in_box": true,
+    "exponent_unique_for_all_M": true,
+    "exponent_matches_floor_log2_3_plus_one": true
+  },
+  "limitations": [
+    "The window rearrangement has non-positive leading coefficient for M>=3; it cannot prove A<=2M-1 or 2^A<2*3^M for general M.",
+    "No nontrivial cycle exists in the finite scan box, so the bound 2^A<2*3^M is verified there vacuously (only the trivial orbit of 1).",
+    "An unconditional theorem '3^M<2^A<2*3^M for every M' is NOT claimed: the Lean module proves it for 1<=M<=20 by a finite kernel check and as a conditional statement for arbitrary M."
+  ]
+}
