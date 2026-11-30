@@ -1,0 +1,592 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small}
+\usepackage{array}
+\usepackage{url}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={CollatzAdicBase v1.10.0: Cyclic-Shift Carry Identities and Kernel-Verified Syracuse Cycle Exclusion Through Period 20 in Lean 4},
+  pdfauthor={Jovian Wilson Simon}]{hyperref}
+
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{CollatzAdicBase v1.10.0: Cyclic-Shift Carry Identities
+and Kernel-Verified Syracuse Cycle Exclusion Through Period 20 in Lean 4}}
+
+\author{Jovian Wilson Simon\\
+A J Institute of Engineering and Technology\\
+ORCID: 0009-0000-5022-8570}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report the Layer~10 extension of the verified \textbf{CollatzAdicBase}
+library released as v1.10.0.  For an accelerated Syracuse cycle of $M$ odd
+steps, total valuation $A$ and valuation vector $\mathbf a$, the carry-cycle
+equation $(2^A-3^M)n_0=C(\mathbf a)$ is shown to be invariant under every
+cyclic rotation of a closed orbit: with $\sigma^r\mathbf a$ the rotation by
+$r$ steps and $n_r$ the corresponding orbit point, the theorem
+\texttt{cycle\_sum\_shifts\_carry} proves
+$(2^A-3^M)\sum_{r<M}n_r=\sum_{r<M}C(\sigma^r\mathbf a)$, and
+\texttt{cycle\_min\_le\_average\_carry} derives the averaged dominance
+$M(2^A-3^M)n_{\min}\le\sum_{r<M}C(\sigma^r\mathbf a)$.  We also record a
+negative result of independent interest: the rearrangement of the worst-case
+window $(2^A-3^M)\cdot1\le C_{\max}(M,A)$ has leading coefficient
+$2-(3/2)^{M-1}$, proved non-positive for all $M\ge3$
+(\texttt{two\_pow\_le\_three\_pow\_pred}, \texttt{window\_coefficient\_nonpos});
+the window therefore cannot supply the claimed bound $A\le2M-1$.  Replacing it
+with a product inequality at the cycle minimum and finite kernel-reduced
+sweeps yields, unconditionally for $1\le M\le20$, the pinning
+$3^M<2^A<2\cdot3^M$ and the exclusion of every non-trivial cycle
+(\texttt{cycle\_A\_uniquely\_determined},
+\texttt{no\_nontrivial\_cycle\_up\_to\_M20}).  For arbitrary $M$ the pinning
+is proved only in the conditional form \texttt{cycle\_A\_unique\_of\_window}.
+An independent exact-integer Python verification over
+$1\le M\le25$, $M\le A\le40$ tests $497$ pairs and $201{,}798$ odd candidates
+and finds no non-trivial cycle.  The release contains $17$ audited modules,
+$413$ declarations, $333$ theorems/lemmas and $323$ \texttt{\#print axioms}
+reports, with zero \texttt{sorryAx} and zero custom axioms; both kernel sweeps
+audit to \texttt{[propext]}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The accelerated Syracuse map sends an odd integer $n$ to
+$T(n)=(3n+1)/2^{v_2(3n+1)}$.  A cycle of $M$ accelerated steps has valuation
+vector $\mathbf a=(a_0,\dots,a_{M-1})\in(\mathbb Z_{\ge1})^M$, partial sums
+$A_j=\sum_{i<j}a_i$ and total halving count $A=A_M$.  Earlier layers of
+\textbf{CollatzAdicBase} established the exact carry identity
+\begin{equation}
+  2^A n_M = 3^M n_0 + C(\mathbf a),\qquad
+  C(\mathbf a)=\sum_{j=0}^{M-1}3^{M-1-j}2^{A_j},
+  \tag{1}\label{eq:affine}
+\end{equation}
+together with the extremal envelope
+$3^M-2^M\le C(\mathbf a)\le C_{\max}(M,A)$, where
+\begin{equation}
+  C_{\max}(M,A)=3^{M-1}+2^{A-M+1}\bigl(3^{M-1}-2^{M-1}\bigr),
+  \tag{2}\label{eq:cmax}
+\end{equation}
+and the residue-class rigidity of a valuation prefix
+\citep{cb-paper5,cb-paper6,cb-paper7,cb-paper8}.  On a periodic orbit
+$n_M=n_0$, equation~\eqref{eq:affine} specializes to the carry-cycle equation
+\begin{equation}
+  N(M,A)\,n_0=C(\mathbf a),\qquad N(M,A):=2^A-3^M>0,
+  \tag{3}\label{eq:cycleeq}
+\end{equation}
+implemented as \texttt{syracuse\_cycle\_carry\_eq}.  Combining (3) with (2)
+gives the cycle window
+\begin{equation}
+  3^M-2^M\;\le\;N(M,A)\,n_0\;\le\;C_{\max}(M,A),
+  \tag{4}\label{eq:window}
+\end{equation}
+which was the starting point of the v1.9.0 small-period exclusion
+\citep{cb-paper9}.
+
+This paper addresses the $M\ge13$ barrier.  Section~\ref{sec:shift} proves the
+exact cyclic-shift identity and its averaged form.  Section~\ref{sec:signflip}
+documents, formally and computationally, why the worst-case window cannot
+bound $A$ from above for $M\ge3$: its rearranged leading coefficient changes
+sign at $M=3$.  Section~\ref{sec:pinning} introduces the finite, kernel-verified
+exponent pinning for $1\le M\le20$ and the conditional statement for arbitrary
+$M$.  Section~\ref{sec:exclusion} reports the kernel-verified exclusion through
+period $20$ and the independent Python verification.  Section~\ref{sec:audit}
+gives the architecture and axiom audit across all seventeen modules, followed
+by related work and conclusions.
+
+\section{Exact cyclic-shift carry dominance}
+\label{sec:shift}
+
+Let $\mathbf a$ be the valuation vector of a closed orbit $n_0,n_1,\dots,n_M=n_0$.
+For $0\le r<M$ write $\sigma^r\mathbf a$ for the cyclic rotation that starts at
+index $r$; thus $\sigma^r\mathbf a$ is the valuation vector of the orbit
+started at $n_r$.  The following lemma is the formal bridge: because the orbit
+closes, a valuation witness survives rotation.
+
+\begin{lemma}[\texttt{valSeq\_append}, \texttt{valSeq\_rotate\_one},
+\texttt{valSeq\_rotate}]
+\label{lem:valseqrotate}
+If \texttt{ValSeq} $n\,\mathbf a$ holds and $n_M=n_0$, then
+\texttt{ValSeq} $n_r\,(\sigma^r\mathbf a)$ holds for every $r$.
+\end{lemma}
+
+The proof iterates the one-step rotation.  \texttt{valSeq\_append} extends a
+valuation prefix by the valuation at its own endpoint;
+\texttt{valSeq\_rotate\_one} applies it to the tail $\mathbf a'$ of
+$a::\mathbf a'$, using the closure identity
+$n_{|\mathbf a|}=n_0$ to identify the appended valuation with $a$; and
+\texttt{valSeq\_rotate} composes $r$ one-step rotations using
+\texttt{orbit\_periodic\_at}, which states that a closed orbit returns to each
+of its own points after one full period.  Here and below, $\sigma^r\mathbf a$
+is realised in Lean by \texttt{List.rotate}, whose permutation and length
+properties are supplied by mathlib.
+
+Applying \texttt{syracuse\_cycle\_carry\_eq} to the rotated witness gives the
+shifted carry equation.
+
+\begin{lemma}[\texttt{cycle\_carry\_shift}]
+\label{lem:carryshift}
+For each $r<M$,
+\begin{equation}
+  N(M,A)\,n_r=C(\sigma^r\mathbf a).
+  \tag{5}\label{eq:shifted}
+\end{equation}
+The exponent sum and length are unchanged by rotation, so $N(M,A)$ is the
+same for all $r$.
+\end{lemma}
+
+Summing (5) over the $M$ shifts yields the first main theorem.
+
+\begin{theorem}[\texttt{cycle\_sum\_shifts\_carry}]
+\label{thm:sumshift}
+For a closed Syracuse orbit of period $M$ and total valuation $A$,
+\begin{equation}
+  N(M,A)\sum_{r=0}^{M-1}n_r=\sum_{r=0}^{M-1}C(\sigma^r\mathbf a).
+  \tag{6}\label{eq:sumshift}
+\end{equation}
+\end{theorem}
+
+In Lean the sum is over \texttt{Finset.range M}; the proof rewrites
+$N\cdot\sum_r n_r$ by \texttt{Finset.mul\_sum} and applies
+\texttt{Finset.sum\_congr} with Lemma~\ref{lem:carryshift}.  Since the minimum
+of the orbit satisfies $M\,n_{\min}\le\sum_r n_r$ and $N>0$ by (3), we obtain
+the averaged dominance relation.
+
+\begin{theorem}[\texttt{cycle\_min\_le\_average\_carry}]
+\label{thm:avgcarry}
+With $n_{\min}=\min_{r<M}n_r$,
+\begin{equation}
+  M\,N(M,A)\,n_{\min}\;\le\;\sum_{r=0}^{M-1}C(\sigma^r\mathbf a).
+  \tag{7}\label{eq:avgcarry}
+\end{equation}
+\end{theorem}
+
+Inequality (7) is the mathematically correct replacement for the informal
+averaging step in the brief: it averages the *shifted carries themselves*,
+not the un-shifted closed-form expression $C(\mathbf a)$.  It is exact, needs
+no continued-fraction input, and is used in Section~\ref{sec:pinning} together
+with a finite search over possible minima.
+
+\section{Sign-flip limitation of the worst-case window}
+\label{sec:signflip}
+
+The brief asks to close the upper bound on $A$ from
+$(2^A-3^M)\cdot1\le C_{\max}(M,A)$.  Multiplying by $2^{M-1}$ and collecting
+terms gives, for $M\ge1$,
+\begin{equation}
+  2^A\bigl(2^M-3^{M-1}\bigr)
+  \;\le\;4\cdot3^{M-1}\cdot2^{M-1},
+  \tag{8}\label{eq:rearranged}
+\end{equation}
+equivalently $2^A\bigl(2-(3/2)^{M-1}\bigr)\le4\cdot3^{M-1}$.
+The leading coefficient is $(2^M-3^{M-1})/2^{M-1}$.
+
+\begin{lemma}[\texttt{two\_pow\_le\_three\_pow\_pred}]
+\label{lem:coef}
+For every $M\ge3$, $2^M\le3^{M-1}$.
+\end{lemma}
+
+The Lean proof writes $M=3+K$ and inducts on $K$: passing from $K$ to $K+1$
+multiplies the left side by $2$ and the right side by $3$.
+
+\begin{lemma}[\texttt{window\_coefficient\_nonpos}]
+\label{lem:signflip}
+For $M\ge3$ the coefficient in \eqref{eq:rearranged} is non-positive; for
+$M=1$ and $M=2$ it equals $1$ and $1/2$, respectively.
+\end{lemma}
+
+Thus \eqref{eq:window} bounds $A$ only for $M\le2$; for $M\ge3$ the right-hand
+side of \eqref{eq:rearranged} is non-negative while the left-hand side is
+non-positive, so the inequality is vacuous.  The artifact
+\texttt{artifacts/convergent\_cycle\_exclusion.json} records the exact
+coefficient signs for $1\le M\le25$ and explicit window-passing pairs with
+$A\ge2M$, of which the first six are:
+
+\begin{table}[htbp]
+\centering
+\caption{Window-passing pairs with $A=2M$, extracted from
+\texttt{artifacts/convergent\_cycle\_exclusion.json}.  In each row
+$N=2^A-3^M>0$ and $N\le C_{\max}(M,A)$, so the window cannot exclude
+$A\ge2M$.}
+\label{tab:window}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M$ & $A=2M$ & $N=2^A-3^M$ & $C_{\max}(M,A)$ \\
+\midrule
+3  &  6  &           37 &           89 \\
+4  &  8  &          175 &          635 \\
+5  & 10  &          781 &        4\,241 \\
+6  & 12  &        3\,367 &       27\,251 \\
+7  & 14  &       14\,197 &      170\,969 \\
+8  & 16  &       58\,975 &    1\,056\,395 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consequently the claim $A\le2M-1$ does not follow from the window, and no
+unconditional theorem $2^A<2\cdot3^M$ for all $M$ is asserted in this release.
+The valid replacement, developed next, combines the product inequality at the
+cycle minimum with a finite kernel check.
+
+\section{Pinning the exponent for periods one through twenty}
+\label{sec:pinning}
+
+Let $n_{\min}$ be the smallest point of a non-trivial cycle.  Every point of
+such a cycle is odd and greater than $1$, hence $n_{\min}\ge3$; this is
+formalised by \texttt{cycle\_start\_odd} and
+\texttt{cycle\_orbit\_ge\_three}.  The product inequality of the previous release
+\begin{equation}
+  2^A n_{\min}^M\le(3n_{\min}+1)^M
+  \tag{9}\label{eq:product}
+\end{equation}
+is available as \texttt{cycle\_pow\_bound\_aux}.  For $1\le M\le20$ define the
+minimal admissible exponent by the explicit table
+\texttt{uniqueExpM20}, whose first entries are
+\[
+u(1)=2,\;u(2)=4,\;u(3)=5,\;u(4)=7,\;u(5)=8,\;u(6)=10,\;u(7)=12,\;u(8)=13,
+\]
+continuing through $u(20)=32$.  The lemma \texttt{uniqueExpM20\_spec}, proved by
+twenty \texttt{norm\_num} cases, gives
+$3^M<2^{u(M)}<2\cdot3^M$.
+
+\begin{lemma}[\texttt{cycle\_min\_le\_200}]
+\label{lem:min200}
+If $1\le M\le20$, $3^M<2^A$ and $n$ satisfies \eqref{eq:product}, then
+$n\le200$.
+\end{lemma}
+
+The proof uses \texttt{product\_bound\_forces\_small}: since
+$x\mapsto(3x+1)/x$ decreases, $2^A\cdot B^M>(3B+1)^M$ with $B=201$ rules out
+$n\ge B$.  From $3^M<2^A$ and $2^{u(M)}<2\cdot3^M$ one gets
+$u(M)\le A$, hence $2^{u(M)}\le2^A$; the twenty cases $M=1,\dots,20$ are then
+discharged by \texttt{norm\_num}.  The constant $200$ is not sharp (the largest
+product-bound value in the range is $146$, at $M=17$, $A=27$) but is sufficient
+and keeps the finite sweep small.
+
+\begin{theorem}[\texttt{cycle\_A\_upper\_bound\_M20}]
+\label{thm:uppergap}
+For a non-trivial cycle with $1\le M\le20$, $2^A<2\cdot3^M$.
+\end{theorem}
+
+If instead $2\cdot3^M\le2^A$, the cycle can be rotated to its minimum
+(\texttt{valSeq\_rotate}, \texttt{orbit\_from\_min\_stays\_above}); the minimum
+obeys Lemma~\ref{lem:min200} and is detected by the pruning probe
+\texttt{minCycleProbe}, so it contradicts the kernel-verified sweep
+\texttt{noUpperGapM20}.
+
+\begin{theorem}[\texttt{cycle\_A\_uniquely\_determined}]
+\label{thm:pin}
+For a non-trivial cycle with $1\le M\le20$,
+\begin{equation}
+  3^M<2^A<2\cdot3^M.
+  \tag{10}\label{eq:pin}
+\end{equation}
+\end{theorem}
+
+The lower inequality is \texttt{syracuse\_cycle\_carry\_eq}; the upper one is
+Theorem~\ref{thm:uppergap}.  Because \eqref{eq:pin} is an open interval of
+length $\log_2 2=1$ with irrational endpoints, it contains exactly one integer,
+namely $A=\lfloor M\log_2 3\rfloor+1$; the Python script verifies this for all
+$1\le M\le25$ using integer powers only.
+
+For arbitrary $M$ the same uniqueness is available as a conditional statement.
+
+\begin{theorem}[\texttt{cycle\_A\_unique\_of\_window},
+\texttt{exponent\_unique\_of\_window}]
+\label{thm:conditional}
+If $3^M<2^A<2\cdot3^M$ and $3^M<2^{A'}<2\cdot3^M$ then $A=A'$.
+\end{theorem}
+
+The proof is monotonicity of $A\mapsto2^A$: if $A'>A$ then
+$2^{A'}\ge2^{A+1}=2\cdot2^A>2\cdot3^M$, contradicting the upper bound.  No
+hypothesis on $M$ is needed; what is not available for $M>20$ is the upper
+bound itself.
+
+Table~\ref{tab:pinned} lists the pinned exponents at the periods highlighted
+in the brief.
+
+\begin{table}[htbp]
+\centering
+\caption{Pinned exponents for selected periods.  The interval
+$(M\log_2 3,\,1+M\log_2 3)$ contains one integer; the values shown are
+\texttt{uniqueExpM20} and agree with $\lfloor M\log_2 3\rfloor+1$.}
+\label{tab:pinned}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$ & unique $A$ & $3^M$ & $2^A$ & $2\cdot3^M$ \\
+\midrule
+1  &  2  &            3 &            4 &             6 \\
+2  &  4  &            9 &           16 &            18 \\
+5  &  8  &          243 &          256 &           486 \\
+12 & 20  &      531\,441 &    1\,048\,576 &     1\,062\,882 \\
+17 & 27  &  129\,140\,163 &  134\,217\,728 &   258\,280\,326 \\
+20 & 32  & 3\,486\,784\,401 & 4\,294\,967\,296 & 6\,973\,568\,802 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kernel-verified exclusion through period 20}
+\label{sec:exclusion}
+
+The final exclusion uses a kernel-reducible probe.  \texttt{minCycleProbeAux}
+simulates accelerated steps from a candidate minimum $n$, pruning as soon as
+the orbit drops below $n$ or the valuation sum exceeds $A$; it returns
+\texttt{true} precisely when the orbit closes at $n$ with sum $A$ without
+violating those invariants.  Theorem \texttt{minCycleProbe\_true\_of\_cycle}
+proves that every genuine minimum-started cycle is detected by the probe, so a
+negative sweep is a genuine exclusion.
+
+\begin{theorem}[\texttt{no\_nontrivial\_cycle\_up\_to\_M20}]
+\label{thm:exclusion}
+No non-trivial accelerated Syracuse cycle exists with $1\le M\le20$.
+\end{theorem}
+
+The parameter bound $A\le34$ follows from the product bound
+$2^A3^M\le10^M$ (\texttt{cycle\_gap\_power\_bound},
+\texttt{exponent\_le\_34\_of\_product\_bound}); the exponent is pinned by
+Theorem~\ref{thm:pin}, and the cycle minimum is at most $200$ by
+Lemma~\ref{lem:min200}.  The sweep \texttt{noMinCycleM20} tests every odd
+$n\le200$ for the unique admissible $A$ of each $M\le20$.  Its correctness is
+a kernel reduction: \texttt{noMinCycleM20\_true} is proved by \texttt{by decide},
+not by \texttt{native\_decide}, and its axiom report is \texttt{[propext]}.  The
+same holds for \texttt{noUpperGapM20\_true}.  This covers the continued-fraction
+convergent $M=12$ and the semiconvergent $M=17$ named in the brief.
+
+Independently, \texttt{analysis/convergent\_cycle\_exclusion.py} performs an
+exact-integer Python sweep over $1\le M\le25$, $1\le A\le40$, simulating every
+odd $n\le\lfloor C_{\max}/N\rfloor$.  The results recorded in
+\texttt{artifacts/convergent\_cycle\_exclusion.json} are:
+
+\begin{table}[htbp]
+\centering
+\caption{Independent Python verification
+(\texttt{artifacts/convergent\_cycle\_exclusion.json},
+\texttt{all\_checks\_pass: true}).}
+\label{tab:python}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Parameter pairs with $N>0$ & 497 \\
+Odd candidates simulated & 201\,798 \\
+Largest candidate bound & 73\,381 at $(M,A)=(25,40)$ \\
+Non-trivial cycles found & 0 \\
+Trivial-cycle hits ($1\to1$) & 20 \\
+Cycles with $2^A\ge2\cdot3^M$ & 0 \\
+Unique admissible $A$, $1\le M\le25$ & all 25 periods \\
+Admissible $A=\lfloor M\log_2 3\rfloor+1$ & all 25 periods \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Python scan is a cross-check, not part of the trusted base: only the Lean
+\texttt{by decide} sweeps are kernel-verified.  The sign-flip result of
+Section~\ref{sec:signflip} is likewise recorded in the artifact (18 explicit
+window-passing pairs with $A\ge2M$) so that the negative result is reproducible
+from exact integers.
+
+\section{Architecture and axiom audit}
+\label{sec:audit}
+
+The release exports the seventeen verified modules from the single root
+\texttt{CollatzAdicBase}, with \texttt{CollatzAdicBase/Axioms.lean} performing
+the aggregate \texttt{\#print axioms} pass during every build.  The counts below
+are public declarations: seven private helper theorems are additional and not
+included.  \texttt{Basic.lean} contributes $3$ theorems and $4$ definitions
+outside the audited-module table.
+
+\begin{table}[htbp]
+\centering
+\caption{Declarations in the seventeen audited modules of v1.10.0.
+Abbreviations occur only in \texttt{LatentSaturation} and
+\texttt{RationalDescent}.}
+\label{tab:modules}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Module & Thms & Defs & Abbr. & Total \\
+\midrule
+RationalDescent          & 31 &  7 & 1 & 39 \\
+AlternatingGlide         & 33 &  1 & 0 & 34 \\
+FuelLaw                  & 12 &  0 & 0 & 12 \\
+LatentSaturation         & 12 &  2 & 1 & 15 \\
+Refueling                & 13 &  1 & 0 & 14 \\
+CycleExclusion           & 17 &  7 & 0 & 24 \\
+StoppingTimeDensity      & 17 &  7 & 0 & 24 \\
+GlideMarkovChain         & 29 & 15 & 0 & 44 \\
+SyracuseLogDrift         & 19 &  8 & 0 & 27 \\
+SyracuseRenewal          & 25 &  3 & 0 & 28 \\
+ExcursionTail            & 28 &  4 & 0 & 32 \\
+LogDensityContraction    & 11 &  3 & 0 & 14 \\
+CarryCouplingObstruction &  8 &  0 & 0 &  8 \\
+CarryBlockRigidity       & 11 &  1 & 0 & 12 \\
+CarryCycleObstruction    & 15 &  0 & 0 & 15 \\
+DiophantineCycleGap      & 21 & 10 & 0 & 31 \\
+ConvergentCycleExclusion & 28 &  5 & 0 & 33 \\
+\midrule
+Total (17 modules)       & 330 & 74 & 2 & 406 \\
+\texttt{Basic.lean}      &   3 &  4 & 0 &   7 \\
+\midrule
+Library total            & 333 & 78 & 2 & 413 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The confirmation build \texttt{LAKE\_JOBS=1 lake -K jobs=1 build} completes with
+$18{,}290$ jobs, zero errors and zero warnings.  It emits $323$
+\texttt{\#print axioms} reports: $280$ per-module reports reproduced in
+\texttt{AXIOM\_AUDIT.txt} and $43$ from the aggregate \texttt{Axioms.lean} pass.
+Every report is a subset of \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}; there are zero occurrences of \texttt{sorryAx} and zero
+custom axioms.  In particular the two finite sweeps
+\texttt{noUpperGapM20\_true} and \texttt{noMinCycleM20\_true} audit to
+\texttt{[propext]} alone, confirming that kernel reduction, and not an external
+oracle, certifies the period-$20$ exclusion.
+
+\section{Related Work}
+\label{sec:related}
+
+Cyclic-shift averaging is a classical device in the $3x+1$ literature.
+Lagarias's survey \citep{lagarias1985} records the product identity obtained by
+multiplying the step equation around a cycle, and Wirsching's monograph
+\citep{wirsching1998} develops the cycle equation and rotation technique in a
+systematic dynamical-systems setting; the shifted carry identity
+\eqref{eq:sumshift} is the corresponding statement for the accelerated carry
+numerator $C(\mathbf a)$ and is here a kernel-checked Lean theorem rather than
+a paper-and-pencil identity.
+
+Continued-fraction convergent exclusions were pioneered by Steiner
+\citep{steiner1977}, who bounded cycle length using rational approximation to
+$\log_2 3$, and by Eliahou \citep{eliahou1993}, whose modular and minimum-based
+criteria sharpen the exponent window.  Simons and de Weger \citep{simons2005}
+combined these ideas with exhaustive searches to bound $m$-cycles.  Terras
+\citep{terras1976} supplied the stopping-time framework underlying the
+accelerated map.  Our treatment differs in two respects: we *prove* that the
+worst-case window becomes vacuous for $M\ge3$ rather than assuming a usable
+upper bound on $A$, and we replace analytic approximation in the finite range
+by explicit quotients \texttt{uniqueExpM20} and \texttt{cycle\_min\_le\_200}.
+
+For arbitrary $M$ we deliberately retain only the conditional uniqueness
+Theorem~\ref{thm:conditional}, in the spirit of Steiner--Eliahou--Simons--de
+Weger: pinning $3^M<2^A<2\cdot3^M$ for all $M$ would require an additional
+Diophantine input not present in this library.
+
+On the verification side, Lean 4 \citep{lean4} and mathlib \citep{mathlib}
+provide both \texttt{by decide} (kernel reduction) and
+\texttt{native\_decide} (compiled evaluation).  We use only the former for
+cycle exclusion: \texttt{native\_decide} would introduce the code-execution
+axiom into the audit trail, whereas the reports for
+\texttt{noUpperGapM20\_true} and \texttt{noMinCycleM20\_true} are
+\texttt{[propext]}.
+
+The present work continues the earlier \textbf{CollatzAdicBase} releases.
+Papers 1 and 2 \citep{cb-paper1,cb-paper2} established the fuel law and rational
+3-adic descent at v1.0.0; Paper 3 \citep{cb-paper3} described the verified
+repository architecture at v1.1.0; Papers 4 and 5
+\citep{cb-paper4,cb-paper5} added latent saturation and excursion tails at
+v1.3.0 and v1.5.0; Papers 6--8 \citep{cb-paper6,cb-paper7,cb-paper8} added
+cycle exclusion, two-block drift and finite-state branching; and Paper 9
+\citep{cb-paper9} added the Diophantine gap reciprocity and the small-period
+exclusion at v1.9.0.  The present v1.10.0 release extends that last result
+from period $12$ to period $20$ and adds the exact shift identity that was
+missing from the earlier window-based argument.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have proved an exact cyclic-shift carry identity and its averaged dominance
+form in Lean 4, used it to expose the sign-flip that prevents the worst-case
+window from bounding $A$ for $M\ge3$, and replaced that window with a finite,
+kernel-verified argument that pins the exponent and excludes all non-trivial
+accelerated Syracuse cycles through period $20$.  The archive
+\texttt{collatz-adic-base-v1.10.0.zip} contains the complete tagged source at
+commit \texttt{5876ca1}.  The unconditional extension to all periods remains
+open; the conditional uniqueness statement is formalised, and the Python scan
+provides an independent exact-integer cross-check through period $25$.
+
+\begin{thebibliography}{16}
+
+\bibitem[Simon(2026a)]{cb-paper1} J.~W. Simon. CollatzAdicBase Paper 1:
+  machine-verified 3-adic rational descent in Lean 4, release v1.0.0. Zenodo,
+  2026. \url{https://doi.org/10.5281/zenodo.24375499}.
+
+\bibitem[Simon(2026b)]{cb-paper2} J.~W. Simon. CollatzAdicBase Paper 2: glide
+  bounds and mid-flight refueling in Lean 4, release v1.0.0. Zenodo, 2026.
+  \url{https://doi.org/10.5281/zenodo.24397999}.
+
+\bibitem[Simon(2026c)]{cb-paper3} J.~W. Simon. CollatzAdicBase Paper 3: the
+  verified Lean repository and its kernel-checked formalization architecture,
+  release v1.1.0. Zenodo, 2026.
+
+\bibitem[Simon(2026d)]{cb-paper4} J.~W. Simon. CollatzAdicBase Paper 4: latent
+  saturation of reachable cycle sets, release v1.3.0. Zenodo, 2026.
+
+\bibitem[Simon(2026e)]{cb-paper5} J.~W. Simon. CollatzAdicBase Paper 5: uniform
+  excursion tail bounds, release v1.5.0. Zenodo, 2026.
+
+\bibitem[Simon(2026f)]{cb-paper6} J.~W. Simon. CollatzAdicBase Paper 6:
+  algebraic and modular cycle exclusion, release v1.1.0. Zenodo, 2026.
+
+\bibitem[Simon(2026g)]{cb-paper7} J.~W. Simon. CollatzAdicBase Paper 7:
+  two-block drift and stopping-time residue density, release v1.2.0. Zenodo,
+  2026.
+
+\bibitem[Simon(2026h)]{cb-paper8} J.~W. Simon. CollatzAdicBase Paper 8:
+  finite-state 2-adic survivor branching and exponential density decay,
+  release v1.3.0. Zenodo, 2026.
+
+\bibitem[Simon(2026i)]{cb-paper9} J.~W. Simon. CollatzAdicBase Paper 9:
+  Diophantine cycle gap reciprocity and kernel-verified small-period Syracuse
+  cycle exclusion in Lean 4, release v1.9.0. Zenodo, 2026.
+
+\bibitem[Terras(1976)]{terras1976} R.~Terras. A stopping time problem on the
+  positive integers. \emph{Acta Arithmetica}, 30(3):241--252, 1976.
+
+\bibitem[Steiner(1977)]{steiner1977} R.~P. Steiner. A theorem on the Syracuse
+  problem. In \emph{Proceedings of the 7th Manitoba Conference on Numerical
+  Mathematics}, pages 553--559, 1977.
+
+\bibitem[Lagarias(1985)]{lagarias1985} J.~C. Lagarias. The $3x+1$ problem and
+  its generalizations. \emph{American Mathematical Monthly}, 92(1):3--23, 1985.
+
+\bibitem[Eliahou(1993)]{eliahou1993} S.~Eliahou. Some modular considerations
+  regarding the $3x+1$ problem. \emph{Discrete Mathematics},
+  114(1--3):193--197, 1993.
+
+\bibitem[Wirsching(1998)]{wirsching1998} G.~Wirsching. \emph{The Dynamical
+  System Generated by the $3n+1$ Function}. Lecture Notes in Mathematics 1681.
+  Springer, 1998.
+
+\bibitem[Simons and de Weger(2005)]{simons2005} J.~L. Simons and B.~M.~M. de
+  Weger. Theoretical and computational bounds for $m$-cycles of the $3n+1$
+  problem. \emph{Acta Arithmetica}, 117(1):51--70, 2005.
+
+\bibitem[de Moura and Ullrich(2021)]{lean4} L.~de Moura and S.~Ullrich. The
+  Lean 4 theorem prover and programming language. In \emph{Automated
+  Deduction --- CADE 28}, LNAI 12699, pages 625--635. Springer, 2021.
+
+\bibitem[The mathlib Community(2020)]{mathlib} The mathlib Community. The Lean
+  mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN
+  International Conference on Certified Programs and Proofs (CPP '20)}, pages
+  367--381, 2020.
+
+\end{thebibliography}
+
+\end{document}
