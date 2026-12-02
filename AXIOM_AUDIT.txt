@@ -1,29 +1,18 @@
-CollatzAdicBase — complete #print axioms audit (eighteen verified modules)
+CollatzAdicBase — complete #print axioms audit (seventeen verified modules)
 Verified: LAKE_JOBS=1 lake -K jobs=1 build completed with zero errors, zero warnings,
-zero sorryAx, and zero custom axioms (18292 jobs).  The build emits 359 axiom
-reports: 174 from 14 per-module passes and 185 from the aggregate Axioms.lean
-pass.  This file reproduces 316 reports in 15 sections (280 from the earlier
-17-module audit plus 36 new OrbitProductBound reports: 18 from its module pass
-and 18 from the aggregate pass); all 18 audited modules are represented.
+zero sorryAx, and zero custom axioms (18290 jobs).  The build emits 323 axiom
+reports: 280 per-module reports reproduced in this file and 43 from the aggregate
+Axioms.lean pass; all 17 audited modules are represented.
 Audited modules: RationalDescent, AlternatingGlide, FuelLaw, LatentSaturation, Refueling,
                  CycleExclusion, StoppingTimeDensity, GlideMarkovChain,
                  SyracuseLogDrift, SyracuseRenewal, ExcursionTail,
                  LogDensityContraction, CarryCouplingObstruction, CarryBlockRigidity,
-                 CarryCycleObstruction, DiophantineCycleGap, ConvergentCycleExclusion, OrbitProductBound.
+                 CarryCycleObstruction, DiophantineCycleGap, ConvergentCycleExclusion.
 Every theorem depends only on Lean core axioms: propext, Classical.choice, Quot.sound.
 No placeholder proofs and zero project-specific axioms.
-Per-module #print axioms report counts (module pass / aggregate pass / total):
-  RationalDescent 7/7/14, AlternatingGlide 0/4/4, FuelLaw 0/6/6,
-  Refueling 0/5/5, LatentSaturation 7/7/14, CycleExclusion 10/10/20,
-  StoppingTimeDensity 9/9/18, GlideMarkovChain 13/10/23,
-  SyracuseLogDrift 9/7/16, SyracuseRenewal 10/10/20, ExcursionTail 6/5/11,
-  LogDensityContraction 10/10/20, CarryCouplingObstruction 0/8/8,
-  CarryBlockRigidity 11/11/22, CarryCycleObstruction 15/15/30,
-  DiophantineCycleGap 21/15/36, ConvergentCycleExclusion 28/28/56,
-  OrbitProductBound 18/18/36.  Totals 174/185/359.
-Theorem count: 351 proven theorems/lemmas in total (348 across the eighteen audited
-modules and 3 in Basic.lean).  Declaration count: 426 across the eighteen audited
-modules (348 theorems/lemmas, 76 defs, 2 abbrevs); 433 including Basic.lean
+Theorem count: 333 proven theorems/lemmas in total (330 across the seventeen audited
+modules and 3 in Basic.lean).  Declaration count: 406 across the seventeen audited
+modules (330 theorems/lemmas, 74 defs, 2 abbrevs); 413 including Basic.lean
 (7 declarations).  Seven private helper theorems are additional and not counted above.
 Every axiom printout emitted by the build is reproduced below.
 
@@ -470,41 +459,3 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.ConvergentCycleExclusion.no_nontrivial_cycle_up_to_M20' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-
-=== CollatzAdicBase/OrbitProductBound.lean ===
-info: CollatzAdicBase/OrbitProductBound.lean:446:0: 'CollatzAdicBase.OrbitProductBound.stepProd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:447:0: 'CollatzAdicBase.OrbitProductBound.three_mul_add_one_le_four_mul' depends on axioms: [propext, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:448:0: 'CollatzAdicBase.OrbitProductBound.three_mul_add_one_lt_four_mul' depends on axioms: [propext, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:449:0: 'CollatzAdicBase.OrbitProductBound.three_mul_three_mul_add_one_le_ten_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:450:0: 'CollatzAdicBase.OrbitProductBound.stepProd_le_four_pow_mul_orbitProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:451:0: 'CollatzAdicBase.OrbitProductBound.stepProd_lt_four_pow_mul_orbitProd_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:452:0: 'CollatzAdicBase.OrbitProductBound.cycle_start_odd_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:453:0: 'CollatzAdicBase.OrbitProductBound.syracuse_orbit_prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:454:0: 'CollatzAdicBase.OrbitProductBound.cycle_two_pow_le_four_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:455:0: 'CollatzAdicBase.OrbitProductBound.orbitProd_eq_one_of_all_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:456:0: 'CollatzAdicBase.OrbitProductBound.stepProd_eq_four_pow_of_all_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:457:0: 'CollatzAdicBase.OrbitProductBound.cycle_two_pow_eq_four_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:458:0: 'CollatzAdicBase.OrbitProductBound.nontrivial_cycle_three_two_pow_le_ten_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:459:0: 'CollatzAdicBase.OrbitProductBound.uniqueExpM25_spec' depends on axioms: [propext]
-info: CollatzAdicBase/OrbitProductBound.lean:460:0: 'CollatzAdicBase.OrbitProductBound.exponent_le_43_of_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:461:0: 'CollatzAdicBase.OrbitProductBound.cycle_min_le_200_M25' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/OrbitProductBound.lean:462:0: 'CollatzAdicBase.OrbitProductBound.noMinCycleM25_true' depends on axioms: [propext]
-info: CollatzAdicBase/OrbitProductBound.lean:463:0: 'CollatzAdicBase.OrbitProductBound.no_nontrivial_cycle_up_to_M25' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:221:0: 'CollatzAdicBase.OrbitProductBound.stepProd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:222:0: 'CollatzAdicBase.OrbitProductBound.three_mul_add_one_le_four_mul' depends on axioms: [propext, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:223:0: 'CollatzAdicBase.OrbitProductBound.three_mul_add_one_lt_four_mul' depends on axioms: [propext, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:224:0: 'CollatzAdicBase.OrbitProductBound.three_mul_three_mul_add_one_le_ten_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:225:0: 'CollatzAdicBase.OrbitProductBound.stepProd_le_four_pow_mul_orbitProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:226:0: 'CollatzAdicBase.OrbitProductBound.stepProd_lt_four_pow_mul_orbitProd_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:227:0: 'CollatzAdicBase.OrbitProductBound.cycle_start_odd_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:228:0: 'CollatzAdicBase.OrbitProductBound.syracuse_orbit_prod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:229:0: 'CollatzAdicBase.OrbitProductBound.cycle_two_pow_le_four_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:230:0: 'CollatzAdicBase.OrbitProductBound.orbitProd_eq_one_of_all_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:231:0: 'CollatzAdicBase.OrbitProductBound.stepProd_eq_four_pow_of_all_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:232:0: 'CollatzAdicBase.OrbitProductBound.cycle_two_pow_eq_four_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:233:0: 'CollatzAdicBase.OrbitProductBound.nontrivial_cycle_three_two_pow_le_ten_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:234:0: 'CollatzAdicBase.OrbitProductBound.uniqueExpM25_spec' depends on axioms: [propext]
-info: CollatzAdicBase/Axioms.lean:235:0: 'CollatzAdicBase.OrbitProductBound.exponent_le_43_of_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:236:0: 'CollatzAdicBase.OrbitProductBound.cycle_min_le_200_M25' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: CollatzAdicBase/Axioms.lean:237:0: 'CollatzAdicBase.OrbitProductBound.noMinCycleM25_true' depends on axioms: [propext]
-info: CollatzAdicBase/Axioms.lean:238:0: 'CollatzAdicBase.OrbitProductBound.no_nontrivial_cycle_up_to_M25' depends on axioms: [propext, Classical.choice, Quot.sound]

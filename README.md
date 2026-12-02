@@ -1,15 +1,15 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  As of capstone release **v2.0.0**, eighteen
-verified modules are exported together from the single root `CollatzAdicBase`
-and audited with `#print axioms` during every build.  The library proves 351
-theorems/lemmas in total (348 in the eighteen audited modules, 3 in `Basic.lean`),
-with 426 declarations in the audited modules (348 theorems/lemmas, 76 `def`s,
-2 `abbrev`s; 433 including the 7 declarations in `Basic.lean`), zero `sorry` and
-zero project-specific axioms.  Seven additional private helper theorems are not
-included in these counts.  The build emits 359 `#print axioms` reports, all of
-which reduce to `propext`, `Classical.choice` and `Quot.sound`.
+High-Altitude Backbones" papers.  Seventeen verified modules are exported together
+from the single root `CollatzAdicBase` and audited with `#print axioms` during
+every build.  The library proves 333 theorems/lemmas in total (330 in the seventeen
+audited modules, 3 in `Basic.lean`), with 406 declarations in the audited modules
+(330 theorems/lemmas, 74 `def`s, 2 `abbrev`s; 413 including the 7 declarations in
+`Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
+private helper theorems are not included in these counts.  The build emits 323
+`#print axioms` reports, all of which reduce to `propext`, `Classical.choice` and
+`Quot.sound`.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
 ($n_0 = 3$: the value 1 is reached at step 7, not step 6). A revised version of
@@ -70,11 +70,7 @@ anywhere: the full axiom audit is recorded in
   identity and averaged carry dominance, exponent pinning and kernel-verified
   exclusion of every non-trivial accelerated Syracuse cycle with $1\le M\le 20$
   (Paper 17, v1.10.0, Layer 10 extension).  28 theorems/lemmas.
-- `CollatzAdicBase/OrbitProductBound.lean` — exact closed-orbit product identity,
-  unconditional $2^A\le4^M$ (all cycles) and $3^M2^A\le10^M$ (all non-trivial
-  cycles, every $M$), and kernel-verified cycle exclusion through $1\le M\le25$
-  (Paper 18, v2.0.0 capstone).  18 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all eighteen modules,
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all seventeen modules,
   run during `lake build`.
 
 ## Results
@@ -297,30 +293,6 @@ $C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$:
   Script: `analysis/convergent_cycle_exclusion.py`; data:
   `artifacts/convergent_cycle_exclusion.json`;
   write-up: [PAPER17_RESEARCH_SUMMARY.md](PAPER17_RESEARCH_SUMMARY.md).
-
-### Multiplicative orbit-product bounds and the all-$M$ envelope (Paper 18, v2.0.0 capstone)
-
-- `syracuse_orbit_prod_eq` — the exact closed-orbit identity
-  $2^A\prod_{r<M}n_r=\prod_{r<M}(3n_r+1)$, derived from `stepProd_eq` and
-  `orbitProd_rotate`.
-- `cycle_two_pow_le_four_pow` — $2^A\le4^M$ and $A\le2M$ for **every** periodic
-  Syracuse orbit ($M\ge1$), from $3n+1\le4n$; `cycle_two_pow_eq_four_pow_iff`
-  shows equality holds exactly when $n_r=1$ for all $r<M$ (the trivial cycle).
-- `nontrivial_cycle_three_two_pow_le_ten_pow` — for every non-trivial cycle
-  ($n_0>1$, hence all $n_r\ge3$), $3^M2^A\le10^M$ for **every** $M\ge1$, i.e.
-  $2^A\le(10/3)^M$ and $A\le\lfloor M\log_2(10/3)\rfloor<1.737M$.  This
-  multiplicative envelope bypasses the $M\ge3$ sign-flip obstruction of the
-  additive window in Paper 17.
-- Coupling $3^M<2^A$ with $3^M2^A\le10^M$ and the cycle-minimum reciprocity
-  gives `no_nontrivial_cycle_up_to_M25`: kernel-verified (`by decide`, not
-  `native_decide`) exclusion of every non-trivial accelerated Syracuse cycle
-  with $1\le M\le25$, extending the Paper 17 $M\le20$ result.  The sweep uses
-  $A\le43$ and $n_{\min}\le200$.
-- Python verification: 71 admissible $(M,A)$ pairs for $1\le M\le30$, 606 odd
-  candidates simulated with the minimum-product cutoff (largest cutoff $387$ at
-  $(29,46)$), and no non-trivial cycle.  Script: `analysis/orbit_product_bound.py`;
-  data: `artifacts/orbit_product_bound.json`; write-up:
-  [PAPER18_RESEARCH_SUMMARY.md](PAPER18_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 
