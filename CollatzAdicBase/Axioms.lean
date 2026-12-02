@@ -15,6 +15,7 @@ import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.CarryCycleObstruction
 import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.ConvergentCycleExclusion
+import CollatzAdicBase.OrbitProductBound
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -215,3 +216,23 @@ import CollatzAdicBase.ConvergentCycleExclusion
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_upper_bound_M20
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_uniquely_determined
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.no_nontrivial_cycle_up_to_M20
+
+-- Multiplicative orbit-product module (Paper 18)
+#print axioms CollatzAdicBase.OrbitProductBound.stepProd_pos
+#print axioms CollatzAdicBase.OrbitProductBound.three_mul_add_one_le_four_mul
+#print axioms CollatzAdicBase.OrbitProductBound.three_mul_add_one_lt_four_mul
+#print axioms CollatzAdicBase.OrbitProductBound.three_mul_three_mul_add_one_le_ten_mul
+#print axioms CollatzAdicBase.OrbitProductBound.stepProd_le_four_pow_mul_orbitProd
+#print axioms CollatzAdicBase.OrbitProductBound.stepProd_lt_four_pow_mul_orbitProd_of_two_le
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_start_odd_of_periodic
+#print axioms CollatzAdicBase.OrbitProductBound.syracuse_orbit_prod_eq
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_two_pow_le_four_pow
+#print axioms CollatzAdicBase.OrbitProductBound.orbitProd_eq_one_of_all_one
+#print axioms CollatzAdicBase.OrbitProductBound.stepProd_eq_four_pow_of_all_one
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_two_pow_eq_four_pow_iff
+#print axioms CollatzAdicBase.OrbitProductBound.nontrivial_cycle_three_two_pow_le_ten_pow
+#print axioms CollatzAdicBase.OrbitProductBound.uniqueExpM25_spec
+#print axioms CollatzAdicBase.OrbitProductBound.exponent_le_43_of_product_bound
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_min_le_200_M25
+#print axioms CollatzAdicBase.OrbitProductBound.noMinCycleM25_true
+#print axioms CollatzAdicBase.OrbitProductBound.no_nontrivial_cycle_up_to_M25
