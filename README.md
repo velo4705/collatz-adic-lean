@@ -1,15 +1,16 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Seventeen verified modules are exported together
+High-Altitude Backbones" papers.  Nineteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 333 theorems/lemmas in total (330 in the seventeen
-audited modules, 3 in `Basic.lean`), with 406 declarations in the audited modules
-(330 theorems/lemmas, 74 `def`s, 2 `abbrev`s; 413 including the 7 declarations in
+every build.  The library proves 365 theorems/lemmas in total (362 in the nineteen
+audited modules, 3 in `Basic.lean`), with 444 declarations in the audited modules
+(362 theorems/lemmas, 80 `def`s, 2 `abbrev`s; 451 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
-private helper theorems are not included in these counts.  The build emits 323
-`#print axioms` reports, all of which reduce to `propext`, `Classical.choice` and
-`Quot.sound`.
+private helper theorems and 11 anonymous `example`s are not included in these
+counts.  The build emits 360 `#print axioms` reports (179 from per-module passes,
+181 from the aggregate `Axioms.lean` pass), all of which reduce to `propext`,
+`Classical.choice` and `Quot.sound`.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
 ($n_0 = 3$: the value 1 is reached at step 7, not step 6). A revised version of
@@ -70,8 +71,47 @@ anywhere: the full axiom audit is recorded in
   identity and averaged carry dominance, exponent pinning and kernel-verified
   exclusion of every non-trivial accelerated Syracuse cycle with $1\le M\le 20$
   (Paper 17, v1.10.0, Layer 10 extension).  28 theorems/lemmas.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all seventeen modules,
+- `CollatzAdicBase/OrbitProductBound.lean` — all-$M$ multiplicative orbit-product
+  bounds $2^A\le4^M$ (and $2^A3^M\le10^M$ off the trivial cycle), with a
+  kernel-verified cycle exclusion through $M=25$ (Paper 18, v2.0.0; restored
+  verbatim from tag `v2.0.0`).  18 theorems/lemmas, 2 `def`s.
+- `CollatzAdicBase/CircuitCycleObstruction.lean` — exact 1-circuit carry
+  collapse, 2-adic factorization, the exponential squeeze, and kernel-verified
+  exclusion of $(1^k,b)$ cycles through $M=100$ (Paper 19, v2.1.0).
+  13 theorems/lemmas, 4 `def`s.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all nineteen modules,
   run during `lake build`.
+
+### Exact declaration counts (19 audited modules)
+
+| Module | theorems/lemmas | `def`s | `abbrev`s | declarations |
+|---|---:|---:|---:|---:|
+| RationalDescent | 32 | 7 | 1 | 40 |
+| AlternatingGlide | 33 | 1 | 0 | 34 |
+| FuelLaw | 12 | 0 | 0 | 12 |
+| LatentSaturation | 12 | 2 | 1 | 15 |
+| Refueling | 13 | 1 | 0 | 14 |
+| CycleExclusion | 17 | 7 | 0 | 24 |
+| StoppingTimeDensity | 17 | 7 | 0 | 24 |
+| GlideMarkovChain | 29 | 15 | 0 | 44 |
+| SyracuseLogDrift | 19 | 8 | 0 | 27 |
+| SyracuseRenewal | 25 | 3 | 0 | 28 |
+| ExcursionTail | 28 | 4 | 0 | 32 |
+| LogDensityContraction | 11 | 3 | 0 | 14 |
+| CarryCouplingObstruction | 8 | 0 | 0 | 8 |
+| CarryBlockRigidity | 11 | 1 | 0 | 12 |
+| CarryCycleObstruction | 15 | 0 | 0 | 15 |
+| DiophantineCycleGap | 21 | 10 | 0 | 31 |
+| ConvergentCycleExclusion | 28 | 5 | 0 | 33 |
+| OrbitProductBound | 18 | 2 | 0 | 20 |
+| CircuitCycleObstruction | 13 | 4 | 0 | 17 |
+| **Total (19 modules)** | **362** | **80** | **2** | **444** |
+| `Basic.lean` (not audited) | 3 | 4 | 0 | 7 |
+| **Library total** | **365** | **84** | **2** | **451** |
+
+Counts are of named top-level declarations; 7 private helper theorems and
+11 anonymous `example`s are excluded.  The full axiom record is in
+[AXIOM_AUDIT.txt](AXIOM_AUDIT.txt).
 
 ## Results
 
@@ -293,6 +333,33 @@ $C(\mathbf a)=\sum_{j<M}3^{M-1-j}2^{A_j}$:
   Script: `analysis/convergent_cycle_exclusion.py`; data:
   `artifacts/convergent_cycle_exclusion.json`;
   write-up: [PAPER17_RESEARCH_SUMMARY.md](PAPER17_RESEARCH_SUMMARY.md).
+
+### 1-Circuit cycle obstruction (Paper 19, v2.1.0)
+
+**Scope boundary:** this result excludes *only* periodic Syracuse orbits whose
+valuation composition is a single-peak 1-circuit $\mathbf a=(1^k,b)$ with
+$k\ge1$, $b\ge2$, length $M=k+1$ in the range $2\le M\le100$.  Compositions with
+two or more descents, and lengths $M>100$, are outside its scope.
+
+- `syracuseCarryNum_one_circuit`: $C(1^k,b)=3^{k+1}-2^{k+1}=3^M-2^M$ for every
+  $k,b$ — every 1-circuit attains the extremal minimum carry $C_{\min}(M,A)$
+  identically, independent of the descent valuation $b$.
+- `one_circuit_cycle_factorization`: a closed 1-circuit orbit satisfies
+  $(2^A-3^M)(n_0+1)=2^M(2^{b-1}-1)$.  `one_circuit_coefficient_odd` makes
+  $2^A-3^M$ odd, so `one_circuit_two_pow_dvd` gives $2^M\mid(n_0+1)$ via
+  `Nat.Coprime.dvd_of_dvd_mul_left`; writing $n_0=2^Mu-1$ with $u\ge1$ yields
+  $(2^A-3^M)u=2^{b-1}-1<2^{A-M}$.
+- `one_circuit_exponential_squeeze`: for **every** $M\ge2$, a hypothetical
+  1-circuit cycle forces $3^M<2^A$ and $(2^M-1)2^A<2^M3^M$, i.e.
+  $1<2^A/3^M<2^M/(2^M-1)$ — a window of relative width about $2^{-M}$.
+- `no_one_circuit_cycle_up_to_M100`: zero-trust kernel `by decide` exclusion
+  for all $2\le M\le100$, using only the exponent squeeze (`A<3M` bounds the
+  search); no starting value $n_0$ is enumerated.  The Python scan confirms
+  no integer $A$ satisfies the window for any of the 99 lengths, with the
+  closest near-misses ($M=3,5,2$) still missing by ≥27%.
+  Script: `analysis/circuit_cycle_obstruction.py`; data:
+  `artifacts/circuit_cycle_obstruction.json`;
+  write-up: [PAPER19_RESEARCH_SUMMARY.md](PAPER19_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 

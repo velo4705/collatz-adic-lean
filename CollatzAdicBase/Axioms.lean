@@ -15,10 +15,12 @@ import CollatzAdicBase.CarryBlockRigidity
 import CollatzAdicBase.CarryCycleObstruction
 import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.ConvergentCycleExclusion
+import CollatzAdicBase.OrbitProductBound
+import CollatzAdicBase.CircuitCycleObstruction
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
--- project-specific axioms.  All fourteen verified modules are audited here.
+-- project-specific axioms.  All verified modules are audited here.
 
 #print axioms CollatzAdicBase.FuelLaw.iterate_shortcut_formula
 #print axioms CollatzAdicBase.FuelLaw.iterate_shortcut_odd
@@ -215,3 +217,21 @@ import CollatzAdicBase.ConvergentCycleExclusion
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_upper_bound_M20
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.cycle_A_uniquely_determined
 #print axioms CollatzAdicBase.ConvergentCycleExclusion.no_nontrivial_cycle_up_to_M20
+
+-- Multiplicative orbit-product bound module (Paper 18, v2.0.0)
+#print axioms CollatzAdicBase.OrbitProductBound.stepProd_pos
+#print axioms CollatzAdicBase.OrbitProductBound.syracuse_orbit_prod_eq
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_two_pow_le_four_pow
+#print axioms CollatzAdicBase.OrbitProductBound.cycle_two_pow_eq_four_pow_iff
+#print axioms CollatzAdicBase.OrbitProductBound.nontrivial_cycle_three_two_pow_le_ten_pow
+#print axioms CollatzAdicBase.OrbitProductBound.uniqueExpM25_spec
+#print axioms CollatzAdicBase.OrbitProductBound.noMinCycleM25_true
+#print axioms CollatzAdicBase.OrbitProductBound.no_nontrivial_cycle_up_to_M25
+
+-- 1-circuit (single-peak) cycle obstruction module (Paper 19, Layer 8)
+#print axioms CollatzAdicBase.CircuitCycleObstruction.syracuseCarryNum_one_circuit
+#print axioms CollatzAdicBase.CircuitCycleObstruction.one_circuit_cycle_factorization
+#print axioms CollatzAdicBase.CircuitCycleObstruction.one_circuit_two_pow_dvd
+#print axioms CollatzAdicBase.CircuitCycleObstruction.one_circuit_exponential_squeeze
+#print axioms CollatzAdicBase.CircuitCycleObstruction.noSqueezeB_2_le_100
+#print axioms CollatzAdicBase.CircuitCycleObstruction.no_one_circuit_cycle_up_to_M100
