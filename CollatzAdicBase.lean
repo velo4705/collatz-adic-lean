@@ -18,4 +18,5 @@ import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.ConvergentCycleExclusion
 import CollatzAdicBase.OrbitProductBound
 import CollatzAdicBase.CircuitCycleObstruction
+import CollatzAdicBase.CircuitDecomposition
 import CollatzAdicBase.Axioms

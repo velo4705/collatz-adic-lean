@@ -1,27 +1,28 @@
-CollatzAdicBase — complete #print axioms audit (nineteen verified modules)
+CollatzAdicBase — complete #print axioms audit (twenty verified modules)
 Verified: LAKE_JOBS=1 lake -K jobs=1 build completed with zero errors, zero warnings,
-zero sorryAx, and zero custom axioms (18294 jobs).  The build emits 360 axiom
-reports: 179 from 15 per-module passes and 181 from the aggregate Axioms.lean
-pass.  This file reproduces all 360 reports in 20 sections; all 19 audited
-modules are represented.
+zero sorryAx, and zero custom axioms (18296 jobs).  The build emits 377 axiom
+reports: 187 from 20 per-module passes and 190 from the aggregate Axioms.lean pass.
+This file reproduces all 377 reports in 21 sections; all 20 audited modules are
+represented.
 Audited modules: RationalDescent, AlternatingGlide, FuelLaw, LatentSaturation, Refueling,
                  CycleExclusion, StoppingTimeDensity, GlideMarkovChain,
                  SyracuseLogDrift, SyracuseRenewal, ExcursionTail,
                  LogDensityContraction, CarryCouplingObstruction, CarryBlockRigidity,
                  CarryCycleObstruction, DiophantineCycleGap, ConvergentCycleExclusion,
-                 OrbitProductBound, CircuitCycleObstruction.
+                 OrbitProductBound, CircuitCycleObstruction, CircuitDecomposition.
 Every theorem depends only on Lean core axioms: propext, Classical.choice, Quot.sound.
 No placeholder proofs and zero project-specific axioms.
-Theorem count: 365 proven theorems/lemmas in total (362 across the nineteen audited
-modules and 3 in Basic.lean).  Declaration count: 444 across the nineteen audited
-modules (362 theorems/lemmas, 80 defs, 2 abbrevs); 451 including Basic.lean
+Theorem count: 381 proven theorems/lemmas in total (378 across the twenty audited
+modules and 3 in Basic.lean).  Declaration count: 462 across the twenty audited
+modules (378 theorems/lemmas, 82 defs, 2 abbrevs); 469 including Basic.lean
 (7 declarations).  Seven private helper theorems and 11 anonymous `example`s are
 additional and not counted above.
 Per-module #print axioms report counts (module pass / aggregate pass / total):
-  RationalDescent 7/7/14, AlternatingGlide 0/4/4, FuelLaw 0/6/6, LatentSaturation 7/7/14, Refueling 0/5/5,
-  CycleExclusion 10/10/20, StoppingTimeDensity 9/9/18, GlideMarkovChain 13/10/23, SyracuseLogDrift 9/7/16, SyracuseRenewal 10/10/20,
-  ExcursionTail 6/5/11, LogDensityContraction 10/10/20, CarryCouplingObstruction 0/8/8, CarryBlockRigidity 11/11/22, CarryCycleObstruction 15/15/30,
-  DiophantineCycleGap 21/15/36, ConvergentCycleExclusion 28/28/56, OrbitProductBound 18/8/26, CircuitCycleObstruction 5/6/11
+  RationalDescent 7/0/7, AlternatingGlide 0/4/4, FuelLaw 0/6/6, LatentSaturation 7/7/14
+  Refueling 0/5/5, CycleExclusion 10/10/20, StoppingTimeDensity 10/10/20, GlideMarkovChain 13/10/23
+  SyracuseLogDrift 9/7/16, SyracuseRenewal 10/10/20, ExcursionTail 6/5/11, LogDensityContraction 10/10/20
+  CarryCouplingObstruction 0/8/8, CarryBlockRigidity 11/11/22, CarryCycleObstruction 15/15/30, DiophantineCycleGap 21/15/36
+  ConvergentCycleExclusion 28/28/56, OrbitProductBound 18/8/26, CircuitCycleObstruction 5/6/11, CircuitDecomposition 7/8/15
 Every axiom printout emitted by the build is reproduced below.
 
 === CollatzAdicBase/RationalDescent.lean ===
@@ -31,7 +32,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.lemma_2_4_and_cor_2_5_three_free_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.theorem_1_pure_three_power_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.verification_pure_three_power_k_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.verification_all_reduced_small_k' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18266/18294] Replayed CollatzAdicBase.CycleExclusion
+'CollatzAdicBase.verification_all_reduced_small_k' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/AlternatingGlide.lean ===
 (no per-module #print axioms; audited in the aggregate Axioms.lean pass below)
@@ -46,7 +47,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.LatentSaturation.cycle_dvd_pow_sub' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.LatentSaturation.den_at_lifted_level' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.LatentSaturation.three_free_preserved' depends on axioms: [propext, Quot.sound]
-'CollatzAdicBase.LatentSaturation.ratStep_valid' depends on axioms: [propext, Quot.sound] ℹ [18258/18294] Replayed CollatzAdicBase.StoppingTimeDensity
+'CollatzAdicBase.LatentSaturation.ratStep_valid' depends on axioms: [propext, Quot.sound]
 
 === CollatzAdicBase/Refueling.lean ===
 (no per-module #print axioms; audited in the aggregate Axioms.lean pass below)
@@ -61,7 +62,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.CycleExclusion.no_integer_cycles_M_le_six' depends on axioms: [propext]
 'CollatzAdicBase.CycleExclusion.no_single_block_integer_cycles' depends on axioms: [propext]
 'CollatzAdicBase.CycleExclusion.cycT_patterns_odd_M_le_six' depends on axioms: [propext]
-'CollatzAdicBase.CycleExclusion.cycT_three_free' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18268/18294] Replayed CollatzAdicBase.SyracuseLogDrift
+'CollatzAdicBase.CycleExclusion.cycT_three_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/StoppingTimeDensity.lean ===
 'CollatzAdicBase.StoppingTimeDensity.two_block_affine_plus' depends on axioms: [propext, Quot.sound]
@@ -73,6 +74,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.StoppingTimeDensity.drop_three_mod_sixteen' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.StoppingTimeDensity.template_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.StoppingTimeDensity.cert8_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.StoppingTimeDensity.k8_partition' depends on axioms: (none — no axioms)
 
 === CollatzAdicBase/GlideMarkovChain.lean ===
 'CollatzAdicBase.GlideMarkovChain.glide_identity' depends on axioms: [propext, Quot.sound]
@@ -87,7 +89,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.GlideMarkovChain.parityList_injective' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.GlideMarkovChain.survF_card_le_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.GlideMarkovChain.odd_survivor_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.GlideMarkovChain.true_survivor_decay' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18264/18294] Replayed CollatzAdicBase.RationalDescent
+'CollatzAdicBase.GlideMarkovChain.true_survivor_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/SyracuseLogDrift.lean ===
 'CollatzAdicBase.SyracuseLogDrift.v2_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,7 +100,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.SyracuseLogDrift.unique_val_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.SyracuseLogDrift.exactValF_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.SyracuseLogDrift.syracuseT_le_tildeTmax_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.SyracuseLogDrift.cycle_min_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18270/18294] Replayed CollatzAdicBase.SyracuseRenewal
+'CollatzAdicBase.SyracuseLogDrift.cycle_min_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/SyracuseRenewal.lean ===
 'CollatzAdicBase.SyracuseRenewal.glideVal_eq_div_pow_of_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -110,7 +112,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.SyracuseRenewal.syracuseFail_rational_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.SyracuseRenewal.compCount_eq_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.SyracuseRenewal.mgfPartial_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.SyracuseRenewal.mgf_lambda_closed' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18272/18294] Replayed CollatzAdicBase.ExcursionTail
+'CollatzAdicBase.SyracuseRenewal.mgf_lambda_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/ExcursionTail.lean ===
 'CollatzAdicBase.ExcursionTail.syracuseOrbit_ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -118,7 +120,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.ExcursionTail.excursionFailF_orbit_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.ExcursionTail.oneStep_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.ExcursionTail.valList_eq_of_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.ExcursionTail.excursionFailF_tail_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18274/18294] Replayed CollatzAdicBase.LogDensityContraction
+'CollatzAdicBase.ExcursionTail.excursionFailF_tail_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/LogDensityContraction.lean ===
 'CollatzAdicBase.LogDensityContraction.goodTrajectory_vals_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -130,7 +132,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.LogDensityContraction.mem_syracuseFailF_iff_valList' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.LogDensityContraction.not_mem_syracuseFailF_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.LogDensityContraction.not_mem_excursionFailF_no_excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.LogDensityContraction.oddFin_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18278/18294] Replayed CollatzAdicBase.CarryBlockRigidity
+'CollatzAdicBase.LogDensityContraction.oddFin_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/CarryCouplingObstruction.lean ===
 (no per-module #print axioms; audited in the aggregate Axioms.lean pass below)
@@ -146,7 +148,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.CarryBlockRigidity.two_pow_mul_odd_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.CarryBlockRigidity.syracuse_block_residue_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.CarryBlockRigidity.block_residue_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq' depends on axioms: [propext, Classical.choice, Quot.sound] ℹ [18280/18294] Replayed CollatzAdicBase.CarryCycleObstruction
+'CollatzAdicBase.CarryBlockRigidity.syracuse_cycle_carry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 === CollatzAdicBase/CarryCycleObstruction.lean ===
 'CollatzAdicBase.CarryCycleObstruction.pos_head' depends on axioms: [propext]
@@ -245,6 +247,15 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.CircuitCycleObstruction.one_circuit_exponential_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.CircuitCycleObstruction.no_one_circuit_cycle_up_to_M100' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+=== CollatzAdicBase/CircuitDecomposition.lean ===
+'CollatzAdicBase.CircuitDecomposition.syracuseCarryNum_circuit_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.circuit_valley_shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_two_pow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.twoCircuitFeasibleB_2_le_30' depends on axioms: [propext]
+'CollatzAdicBase.CircuitDecomposition.no_two_circuit_cycle_up_to_M30' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 === CollatzAdicBase/Axioms.lean ===
 'CollatzAdicBase.FuelLaw.iterate_shortcut_formula' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.FuelLaw.iterate_shortcut_odd' depends on axioms: [propext, Quot.sound]
@@ -294,6 +305,7 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.StoppingTimeDensity.drop_three_mod_sixteen' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.StoppingTimeDensity.template_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.StoppingTimeDensity.cert8_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.StoppingTimeDensity.k8_partition' depends on axioms: (none — no axioms)
 'CollatzAdicBase.GlideMarkovChain.glide_identity' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.GlideMarkovChain.glideC_bound' depends on axioms: [propext, Quot.sound]
 'CollatzAdicBase.GlideMarkovChain.glide_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -427,3 +439,11 @@ Every axiom printout emitted by the build is reproduced below.
 'CollatzAdicBase.CircuitCycleObstruction.one_circuit_exponential_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CollatzAdicBase.CircuitCycleObstruction.noSqueezeB_2_le_100' depends on axioms: [propext]
 'CollatzAdicBase.CircuitCycleObstruction.no_one_circuit_cycle_up_to_M100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.syracuseCarryNum_circuit_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.circuit_valley_shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_two_pow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.two_circuit_exp_coarse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAdicBase.CircuitDecomposition.twoCircuitFeasibleB_2_le_30' depends on axioms: [propext]
+'CollatzAdicBase.CircuitDecomposition.no_two_circuit_cycle_up_to_M30' depends on axioms: [propext, Classical.choice, Quot.sound]

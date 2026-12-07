@@ -17,6 +17,7 @@ import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.ConvergentCycleExclusion
 import CollatzAdicBase.OrbitProductBound
 import CollatzAdicBase.CircuitCycleObstruction
+import CollatzAdicBase.CircuitDecomposition
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -235,3 +236,13 @@ import CollatzAdicBase.CircuitCycleObstruction
 #print axioms CollatzAdicBase.CircuitCycleObstruction.one_circuit_exponential_squeeze
 #print axioms CollatzAdicBase.CircuitCycleObstruction.noSqueezeB_2_le_100
 #print axioms CollatzAdicBase.CircuitCycleObstruction.no_one_circuit_cycle_up_to_M100
+
+-- Multi-descent (2-circuit) circuit decomposition module (Paper 20)
+#print axioms CollatzAdicBase.CircuitDecomposition.syracuseCarryNum_circuit_all_k
+#print axioms CollatzAdicBase.CircuitDecomposition.circuit_valley_shift_eq
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq_start
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_two_pow_bound
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_exp_coarse_bound
+#print axioms CollatzAdicBase.CircuitDecomposition.twoCircuitFeasibleB_2_le_30
+#print axioms CollatzAdicBase.CircuitDecomposition.no_two_circuit_cycle_up_to_M30
