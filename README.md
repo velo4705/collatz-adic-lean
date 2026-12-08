@@ -1,15 +1,15 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Twenty verified modules are exported together
+High-Altitude Backbones" papers.  Nineteen verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 381 theorems/lemmas in total (378 in the twenty
-audited modules, 3 in `Basic.lean`), with 462 declarations in the audited modules
-(378 theorems/lemmas, 82 `def`s, 2 `abbrev`s; 469 including the 7 declarations in
+every build.  The library proves 365 theorems/lemmas in total (362 in the nineteen
+audited modules, 3 in `Basic.lean`), with 444 declarations in the audited modules
+(362 theorems/lemmas, 80 `def`s, 2 `abbrev`s; 451 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
 private helper theorems and 11 anonymous `example`s are not included in these
-counts.  The build emits 377 `#print axioms` reports (187 from per-module passes,
-190 from the aggregate `Axioms.lean` pass), all of which reduce to `propext`,
+counts.  The build emits 360 `#print axioms` reports (179 from per-module passes,
+181 from the aggregate `Axioms.lean` pass), all of which reduce to `propext`,
 `Classical.choice` and `Quot.sound`.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
@@ -79,15 +79,10 @@ anywhere: the full axiom audit is recorded in
   collapse, 2-adic factorization, the exponential squeeze, and kernel-verified
   exclusion of $(1^k,b)$ cycles through $M=100$ (Paper 19, v2.1.0).
   13 theorems/lemmas, 4 `def`s.
-- `CollatzAdicBase/CircuitDecomposition.lean` — universal circuit-valley shift
-  law at every circuit length $k\ge0$, the exact coupled 2-circuit valley system
-  and its mirror, the $2^{M_j}\mid(x_j+1)$ bounds, the $1<2^A/3^M<16/9$ squeeze,
-  and non-enumerative exclusion of all non-trivial 2-circuit cycles through
-  $M=30$ (Paper 20, v2.2.0).  16 theorems/lemmas, 4 `def`s.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all twenty modules,
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all nineteen modules,
   run during `lake build`.
 
-### Exact declaration counts (20 audited modules)
+### Exact declaration counts (19 audited modules)
 
 | Module | theorems/lemmas | `def`s | `abbrev`s | declarations |
 |---|---:|---:|---:|---:|
@@ -100,9 +95,9 @@ anywhere: the full axiom audit is recorded in
 | StoppingTimeDensity | 17 | 7 | 0 | 24 |
 | GlideMarkovChain | 29 | 15 | 0 | 44 |
 | SyracuseLogDrift | 19 | 8 | 0 | 27 |
-| SyracuseRenewal | 25 | 2 | 0 | 27 |
+| SyracuseRenewal | 25 | 3 | 0 | 28 |
 | ExcursionTail | 28 | 4 | 0 | 32 |
-| LogDensityContraction | 11 | 2 | 0 | 13 |
+| LogDensityContraction | 11 | 3 | 0 | 14 |
 | CarryCouplingObstruction | 8 | 0 | 0 | 8 |
 | CarryBlockRigidity | 11 | 1 | 0 | 12 |
 | CarryCycleObstruction | 15 | 0 | 0 | 15 |
@@ -110,10 +105,9 @@ anywhere: the full axiom audit is recorded in
 | ConvergentCycleExclusion | 28 | 5 | 0 | 33 |
 | OrbitProductBound | 18 | 2 | 0 | 20 |
 | CircuitCycleObstruction | 13 | 4 | 0 | 17 |
-| CircuitDecomposition | 16 | 4 | 0 | 20 |
-| **Total (20 modules)** | **378** | **82** | **2** | **462** |
+| **Total (19 modules)** | **362** | **80** | **2** | **444** |
 | `Basic.lean` (not audited) | 3 | 4 | 0 | 7 |
-| **Library total** | **381** | **86** | **2** | **469** |
+| **Library total** | **365** | **84** | **2** | **451** |
 
 Counts are of named top-level declarations; 7 private helper theorems and
 11 anonymous `example`s are excluded.  The full axiom record is in
@@ -366,40 +360,6 @@ two or more descents, and lengths $M>100$, are outside its scope.
   Script: `analysis/circuit_cycle_obstruction.py`; data:
   `artifacts/circuit_cycle_obstruction.json`;
   write-up: [PAPER19_RESEARCH_SUMMARY.md](PAPER19_RESEARCH_SUMMARY.md).
-
-### Multi-circuit valley decomposition and 2-circuit exclusion (Paper 20, v2.2.0)
-
-A closed valuation vector with at least one descent $a_i\ge2$ splits into
-maximal circuits $C_j=(1^{k_j},b_j)$, $k_j\ge0$, $b_j\ge2$, with
-$M=\sum_j(k_j+1)$ and $A=\sum_j(k_j+b_j)$.  For $\mathbf
-a=(1^{k_1},b_1,1^{k_2},b_2)$ let $n_0$ enter circuit 1 and
-$x_1=T^{M_1}(n_0)$ enter circuit 2.
-
-- `syracuseCarryNum_circuit_all_k`: $C(1^k,b)=3^{k+1}-2^{k+1}$ for **every**
-  $k\ge0$, including the zero-ascent circuit $k=0$.
-- `circuit_valley_shift_eq`: the universal exact transition
-  $2^{k+b}(x'+1)=3^{k+1}(x+1)+2^{k+1}(2^{b-1}-1)$.
-- `two_circuit_cycle_eq` and `two_circuit_cycle_eq_start` are the **mirror
-  valley identities** obtained by eliminating $n_0$ or $x_1$ respectively:
-  $(2^A-3^M)(x_1+1)=2^{A_2+M_1}(2^{b_1-1}-1)+3^{M_1}2^{M_2}(2^{b_2-1}-1)$
-  and $(2^A-3^M)(n_0+1)=2^{M_1}3^{M_2}(2^{b_1-1}-1)+2^{A_1+M_2}(2^{b_2-1}-1)$.
-  The stated first form is the one in the valley $x_1$ entering circuit 2.
-- `two_circuit_two_pow_bound`: $2^{M_1}\mid(n_0+1)$ and
-  $2^{M_2}\mid(x_1+1)$.  Dividing the coupled equations by these
-  circuit-minimum powers of two gives the **ratio squeeze**
-  $1<2^A/3^M<16/9$ when both valleys are at least $3$ (the coarse form
-  $2^A<4\cdot3^M$ is `two_circuit_exp_coarse_bound`), forcing
-  $A=\lceil M\log_2 3\rceil$.
-- `no_two_circuit_cycle_up_to_M30`: zero-trust `by decide` **non-enumerative**
-  exclusion of all non-trivial 2-circuit cycles for $2\le M\le30$.  The
-  certificate searches only the circuit shape $(A,M_1,b_1)$, never a starting
-  value $n_0$.  The **valley hypothesis $3\le x_1$** is explicit and necessary:
-  $n_0=x_1=1$ with $M_1=M_2=1$, $b_1=b_2=2$ is the trivial cycle at $M=2$.
-  The Python sweep extends the exact divisibility filter to $2\le M\le40$ and
-  likewise finds only that trivial solution.
-  Script: `analysis/circuit_decomposition.py`; data:
-  `artifacts/circuit_decomposition.json`;
-  write-up: [PAPER20_RESEARCH_SUMMARY.md](PAPER20_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 
