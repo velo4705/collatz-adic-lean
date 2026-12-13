@@ -24,6 +24,17 @@ arithmetic and tactics.  No project-specific axioms and no `sorry` appear
 anywhere: the full axiom audit is recorded in
 [AXIOM_AUDIT.txt](AXIOM_AUDIT.txt).
 
+## Preprints & Releases
+
+| Release | Annotated tag | Preprint (TeX / PDF) | Result |
+| --- | --- | --- | --- |
+| v2.1.0 | [`v2.1.0`](https://github.com/velo4705/collatz-adic-lean/tree/v2.1.0) (`c55f0eb`) | [TeX](papers/paper12_one_circuit_obstruction.tex) · [PDF](papers/paper12_one_circuit_obstruction.pdf) | exact 1-circuit carry collapse, 2-adic valley factorization and non-enumerative exclusion through $M=100$ |
+| v2.2.0 | [`v2.2.0`](https://github.com/velo4705/collatz-adic-lean/tree/v2.2.0) (`8f61e35`) | [TeX](papers/paper13_circuit_decomposition.tex) · [PDF](papers/paper13_circuit_decomposition.pdf) | universal circuit-valley shift law, mirror 2-circuit identities and non-enumerative exclusion through $M=30$ |
+
+The archives `collatz-adic-base-v2.1.0.zip` and `collatz-adic-base-v2.2.0.zip`
+are produced with `git archive` from the annotated tags and kept in
+`~/collatz-releases/`; they are not tracked in this repository.
+
 ## Files
 
 - `CollatzAdicBase/Basic.lean` — `collatz`, `shortcut`, `Nat.iterate`, glide predicates.
