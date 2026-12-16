@@ -17,6 +17,8 @@ import CollatzAdicBase.DiophantineCycleGap
 import CollatzAdicBase.ConvergentCycleExclusion
 import CollatzAdicBase.OrbitProductBound
 import CollatzAdicBase.CircuitCycleObstruction
+import CollatzAdicBase.CircuitDecomposition
+import CollatzAdicBase.MultiCircuitObstruction
 
 -- Axiom audit: every theorem below should depend only on Lean's core axioms
 -- (propext, Classical.choice, Quot.sound), with no sorryAx and no
@@ -235,3 +237,23 @@ import CollatzAdicBase.CircuitCycleObstruction
 #print axioms CollatzAdicBase.CircuitCycleObstruction.one_circuit_exponential_squeeze
 #print axioms CollatzAdicBase.CircuitCycleObstruction.noSqueezeB_2_le_100
 #print axioms CollatzAdicBase.CircuitCycleObstruction.no_one_circuit_cycle_up_to_M100
+
+-- 2-circuit decomposition module (Paper 20, Layer 9)
+#print axioms CollatzAdicBase.CircuitDecomposition.syracuseCarryNum_circuit_all_k
+#print axioms CollatzAdicBase.CircuitDecomposition.circuit_valley_shift_eq
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_cycle_eq_start
+#print axioms CollatzAdicBase.CircuitDecomposition.two_circuit_two_pow_bound
+#print axioms CollatzAdicBase.CircuitDecomposition.twoCircuitFeasibleB_2_le_30
+#print axioms CollatzAdicBase.CircuitDecomposition.no_two_circuit_cycle_up_to_M30
+
+-- Multi-circuit obstruction module (Paper 21, Layer 10)
+#print axioms CollatzAdicBase.MultiCircuitObstruction.syracuseCarryNum_append
+#print axioms CollatzAdicBase.MultiCircuitObstruction.carry_add_pow_eq_valleyWeightSum
+#print axioms CollatzAdicBase.MultiCircuitObstruction.multi_circuit_valley_telescope
+#print axioms CollatzAdicBase.MultiCircuitObstruction.single_circuit_telescope_specialization
+#print axioms CollatzAdicBase.MultiCircuitObstruction.two_circuit_telescope_specialization
+#print axioms CollatzAdicBase.MultiCircuitObstruction.single_circuit_valley_ratio_bound
+#print axioms CollatzAdicBase.MultiCircuitObstruction.multi_circuit_four_thirds_pow_bound
+#print axioms CollatzAdicBase.MultiCircuitObstruction.threeCircuitFeasibleB_3_le_20
+#print axioms CollatzAdicBase.MultiCircuitObstruction.no_three_circuit_cycle_up_to_M20

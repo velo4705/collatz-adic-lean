@@ -1,15 +1,15 @@
 # collatz-adic-lean
 
 Kernel-checked Lean 4 formalizations surrounding the "Trailing Ones and
-High-Altitude Backbones" papers.  Nineteen verified modules are exported together
+High-Altitude Backbones" papers.  Twenty-one verified modules are exported together
 from the single root `CollatzAdicBase` and audited with `#print axioms` during
-every build.  The library proves 365 theorems/lemmas in total (362 in the nineteen
-audited modules, 3 in `Basic.lean`), with 444 declarations in the audited modules
-(362 theorems/lemmas, 80 `def`s, 2 `abbrev`s; 451 including the 7 declarations in
+every build.  The library proves 403 theorems/lemmas in total (400 in the twenty-one
+audited modules, 3 in `Basic.lean`), with 501 declarations in the audited modules
+(400 theorems/lemmas, 98 `def`s, 3 `abbrev`s; 508 including the 7 declarations in
 `Basic.lean`), zero `sorry` and zero project-specific axioms.  Seven additional
 private helper theorems and 11 anonymous `example`s are not included in these
-counts.  The build emits 360 `#print axioms` reports (179 from per-module passes,
-181 from the aggregate `Axioms.lean` pass), all of which reduce to `propext`,
+counts.  The build emits 394 `#print axioms` reports (196 from per-module passes,
+198 from the aggregate `Axioms.lean` pass), all of which reduce to `propext`,
 `Classical.choice` and `Quot.sound`.
 
 See [CORRIGENDUM.md](CORRIGENDUM.md) for the step-index correction in Lemma 3
@@ -79,10 +79,18 @@ anywhere: the full axiom audit is recorded in
   collapse, 2-adic factorization, the exponential squeeze, and kernel-verified
   exclusion of $(1^k,b)$ cycles through $M=100$ (Paper 19, v2.1.0).
   13 theorems/lemmas, 4 `def`s.
-- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all nineteen modules,
+- `CollatzAdicBase/CircuitDecomposition.lean` — multi-descent (2-circuit)
+  decomposition: all-$k$ carry collapse, the universal circuit-valley shift law,
+  the coupled 2-circuit system and kernel-verified 2-circuit exclusion through
+  $M=30$ (Paper 20, v2.2.0; restored from tag `v2.2.0`).  12 theorems/lemmas, 4 `def`s.
+- `CollatzAdicBase/MultiCircuitObstruction.lean` — the universal $m$-circuit
+  telescoping identity, the $(4/3)^m$ valley ratio envelope and non-enumerative
+  3-circuit exclusion through $M=20$ (Paper 21, Layer 10).
+  26 theorems/lemmas, 14 `def`s, 1 `abbrev`.
+- `CollatzAdicBase/Axioms.lean` — `#print axioms` audit over all twenty-one modules,
   run during `lake build`.
 
-### Exact declaration counts (19 audited modules)
+### Exact declaration counts (21 audited modules)
 
 | Module | theorems/lemmas | `def`s | `abbrev`s | declarations |
 |---|---:|---:|---:|---:|
@@ -105,9 +113,11 @@ anywhere: the full axiom audit is recorded in
 | ConvergentCycleExclusion | 28 | 5 | 0 | 33 |
 | OrbitProductBound | 18 | 2 | 0 | 20 |
 | CircuitCycleObstruction | 13 | 4 | 0 | 17 |
-| **Total (19 modules)** | **362** | **80** | **2** | **444** |
+| CircuitDecomposition | 12 | 4 | 0 | 16 |
+| MultiCircuitObstruction | 26 | 14 | 1 | 41 |
+| **Total (21 modules)** | **400** | **98** | **3** | **501** |
 | `Basic.lean` (not audited) | 3 | 4 | 0 | 7 |
-| **Library total** | **365** | **84** | **2** | **451** |
+| **Library total** | **403** | **102** | **3** | **508** |
 
 Counts are of named top-level declarations; 7 private helper theorems and
 11 anonymous `example`s are excluded.  The full axiom record is in
@@ -360,6 +370,38 @@ two or more descents, and lengths $M>100$, are outside its scope.
   Script: `analysis/circuit_cycle_obstruction.py`; data:
   `artifacts/circuit_cycle_obstruction.json`;
   write-up: [PAPER19_RESEARCH_SUMMARY.md](PAPER19_RESEARCH_SUMMARY.md).
+
+### 2-Circuit decomposition (Paper 20, v2.2.0)
+
+A closed valuation vector with at least one descent splits into maximal circuits
+$(1^{k_j},b_j)$, $k_j\ge0$, $b_j\ge2$.  `circuit_valley_shift_eq` is the exact shift
+$2^{A_j}(x_{j+1}+1)=3^{M_j}(x_j+1)+2^{M_j}(2^{b_j-1}-1)$; eliminating one valley of
+the coupled 2-circuit system gives `two_circuit_cycle_eq`, and
+`no_two_circuit_cycle_up_to_M30` excludes every non-trivial 2-circuit cycle for
+$2\le M\le30$ by a kernel `by decide` certificate over the circuit shape only.
+Restored from tag `v2.2.0`.
+
+### Multi-circuit obstruction (Paper 21, Layer 10)
+
+A circuit specification is a pair $(k,b)$ with block $(1^k,b)$; `multiCircuit`
+flattens a list of them, and `valleyWeightSum` is the recursive form of $W_m$.
+
+- `multi_circuit_valley_telescope`: for any closed $m$-circuit orbit ($m\ge1$,
+  $b_j\ge2$), $(2^A-3^M)(x_0+1)=W_m$ with
+  $W_m=\sum_j 3^{\sum_{r>j}M_r}2^{\sum_{r<j}A_r+M_j}(2^{b_j-1}-1)$.  For $m=1$ this is
+  the Paper 19 factorization and for $m=2$ the Paper 20 equation
+  (`single_circuit_telescope_specialization`, `two_circuit_telescope_specialization`),
+  via the pure carry identity `carry_add_pow_eq_valleyWeightSum`.
+- `single_circuit_valley_ratio_bound`, `multi_circuit_four_thirds_pow_bound`:
+  every non-trivial $m$-circuit cycle (all valleys $\ge3$) satisfies $3^M<2^A$ and
+  $2^A3^m<3^M4^m$, i.e. $1<2^A/3^M<(4/3)^m$.
+- `no_three_circuit_cycle_up_to_M20`: for $m=3$ the window $3^M<2^A$ and
+  $27\cdot2^A<64\cdot3^M$ together with $(2^A-3^M)\mid U_3$ and
+  $U_3/(2^A-3^M)\ge4$ is impossible for $3\le M\le20$ by the kernel certificate
+  `threeCircuitFeasibleB_3_le_20`; no starting value is enumerated.
+  Script: `analysis/multi_circuit_obstruction.py`; data:
+  `artifacts/multi_circuit_obstruction.json`;
+  write-up: [PAPER21_RESEARCH_SUMMARY.md](PAPER21_RESEARCH_SUMMARY.md).
 
 ## Corrigendum
 

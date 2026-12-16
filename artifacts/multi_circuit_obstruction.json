@@ -1,0 +1,79 @@
+{
+  "conclusions": [
+    "For every m >= 1 the exact telescoping identity (2^A-3^M)(x_0+1) = W_m holds, with W_m = C(flatten) + 2^A - 3^M; m=1 is the Paper 19 factorization and m=2 the Paper 20 equation.",
+    "Every non-trivial m-circuit cycle (all valleys >= 3) satisfies 3^M < 2^A and 2^A * 3^m < 3^M * 4^m, i.e. 1 < 2^A/3^M < (4/3)^m.",
+    "For m = 3 the window 3^M < 2^A and 27*2^A < 64*3^M together with the divisibility (2^A-3^M) | W_3 and x_0 >= 3 leaves no circuit shape for 3 <= M <= 25, with no enumeration of starting values."
+  ],
+  "library": "CollatzAdicBase v2.2.0 (CircuitDecomposition.lean)",
+  "phase_1_exact_python_verification": {
+    "four_thirds_pow_valley_envelope": {
+      "counterexamples": [],
+      "envelope_3M_lt_2A_and_2A_3m_lt_3M_4m": true,
+      "max_ratio_2A_over_3M": "268435456/129140163",
+      "max_ratio_float": 2.0786364966877113,
+      "per_circuit_inequality_holds": true,
+      "random_virtual_cycles_with_all_valleys_ge_3": 5011,
+      "verified": true
+    },
+    "specializations": {
+      "m1_equals_one_circuit_cycle_factorization": true,
+      "m2_equals_two_circuit_cycle_eq": true,
+      "note": "for m=2 the circuit list is read starting at the Paper 20 circuit-2 valley, matching two_circuit_cycle_eq exactly",
+      "verified": true
+    },
+    "three_circuit_exclusion_M_3_to_25": {
+      "M_range": [
+        3,
+        25
+      ],
+      "conclusion": "no 3-circuit cycle with all valleys >= 3 for 3 <= M <= 25",
+      "necessary_conditions": [
+        "3^M < 2^A",
+        "27 * 2^A < 64 * 3^M",
+        "(2^A - 3^M) | W_3",
+        "W_3 / (2^A - 3^M) >= 4   (x_0 >= 3)"
+      ],
+      "nontrivial_survivors": [],
+      "starting_value_enumerated": false,
+      "verified": true
+    },
+    "universal_m_circuit_telescoping_identity": {
+      "all_verified": true,
+      "m1": {
+        "carry_form": "W_m = C(flatten) + 2^A - 3^M",
+        "circuit_specs_per_circuit": "[0,6] x [2,8]",
+        "closed_systems_checked": 37,
+        "identities_checked": 37,
+        "integer_starting_values_checked": 1,
+        "m": 1,
+        "rational_starting_values_checked": 36,
+        "valley_identity": "(2^A - 3^M)(x_0 + 1) = sum_j 3^{suffix M_j} 2^{prefix A_j + M_j} c_j",
+        "verified": true
+      },
+      "m2": {
+        "carry_form": "W_m = C(flatten) + 2^A - 3^M",
+        "circuit_specs_per_circuit": "[0,6] x [2,8]",
+        "closed_systems_checked": 1999,
+        "identities_checked": 1999,
+        "integer_starting_values_checked": 1,
+        "m": 2,
+        "rational_starting_values_checked": 1998,
+        "valley_identity": "(2^A - 3^M)(x_0 + 1) = sum_j 3^{suffix M_j} 2^{prefix A_j + M_j} c_j",
+        "verified": true
+      },
+      "m3": {
+        "carry_form": "W_m = C(flatten) + 2^A - 3^M",
+        "circuit_specs_per_circuit": "[0,6] x [2,8]",
+        "closed_systems_checked": 104434,
+        "identities_checked": 104434,
+        "integer_starting_values_checked": 1,
+        "m": 3,
+        "rational_starting_values_checked": 104433,
+        "valley_identity": "(2^A - 3^M)(x_0 + 1) = sum_j 3^{suffix M_j} 2^{prefix A_j + M_j} c_j",
+        "verified": true
+      }
+    }
+  },
+  "scope": "arbitrary m-circuit Syracuse cycles; maximal circuits (1^k_j, b_j), k_j >= 0, b_j >= 2; exact arithmetic only",
+  "version": "1.0.0-multi-circuit-obstruction"
+}
